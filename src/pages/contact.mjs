@@ -18,7 +18,7 @@ ${pageHero({
 <section class="sec">
   <div class="wrap">
     <div class="channels four">
-      <a class="channel" href="${wa()}" target="_blank" rel="noopener"><span class="feature-ic">${icon('whatsapp', 24)}</span><h2>WhatsApp</h2><p>${c.hotline}</p><span class="more">Start a chat ${icon('arrow', 18)}</span></a>
+      <a class="channel" href="${wa()}" target="_blank" rel="noopener"><span class="feature-ic">${icon('whatsapp', 24)}</span><h2>WhatsApp</h2><p>${c.whatsappDisplay}</p><span class="more">Start a chat ${icon('arrow', 18)}</span></a>
       <a class="channel" href="tel:${c.hotlineTel}"><span class="feature-ic">${icon('phone', 24)}</span><h2>Hotline</h2><p>${local}</p><span class="more">Call now ${icon('arrow', 18)}</span></a>
       <a class="channel" href="mailto:${c.email}"><span class="feature-ic">${icon('mail', 24)}</span><h2>Email</h2><p>${c.email}</p><span class="more">Write to us ${icon('arrow', 18)}</span></a>
       <a class="channel" href="${site.links.facebook}" target="_blank" rel="noopener"><span class="feature-ic">${icon('facebook', 24)}</span><h2>Facebook</h2><p>@softlogicenergy.lk</p><span class="more">Visit our page ${icon('arrow', 18)}</span></a>
