@@ -80,6 +80,6 @@ ${roofLab()}
 export default {
   slug: 'contact.html',
   title: 'Contact us',
-  description: 'Contact Softlogic Energy for a free solar site visit and quotation. WhatsApp or call +94 77 888 2452, or email info@softlogicenergy.com.',
+  description: 'Contact Softlogic Energy for a free solar site visit and quotation. WhatsApp +94 77 888 2452, call +94 11 222 2255, or email info@softlogicenergy.lk.',
   body,
 };

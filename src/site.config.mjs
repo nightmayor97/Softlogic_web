@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'Softlogic Energy',
-  legalName: 'Softlogic Energy (Pvt) Ltd',
+  legalName: 'Softlogic Energy Solutions (Pvt) Ltd',
   tagline: 'Solar for homes and businesses across Sri Lanka',
   baseUrl: 'https://softlogicenergy.lk',
 
@@ -20,11 +20,12 @@ export const site = {
   },
 
   contact: {
-    hotline: '+94 77 888 2452',
-    hotlineTel: '+94778882452',
+    hotline: '+94 11 222 2255',
+    whatsappDisplay: '+94 77 888 2452',
+    hotlineTel: '+94112222255',
     whatsapp: '94778882452',
-    email: 'info@softlogicenergy.com',
-    address: ['Softlogic Holdings PLC', 'No. 14, De Fonseka Place', 'Colombo 05, Sri Lanka'],
+    email: 'info@softlogicenergy.lk',
+    address: ['Zam Gems Building, Levels 07 & 08', 'No. 52, Ananda Coomaraswamy Mawatha', 'Colombo 03, Sri Lanka'],
   },
 
   // Headline figures shown across the site.

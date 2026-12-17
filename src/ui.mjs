@@ -157,7 +157,7 @@ export const ctaBand = ({
     </div>
     <div class="cta-actions">
       ${btn('Book a free site visit', links.visit, 'sun', 'arrow')}
-      ${btn('WhatsApp ' + site.contact.hotline.replace('+94 ', '0'), wa(), 'ghost-light', 'whatsapp')}
+      ${btn('WhatsApp ' + site.contact.whatsappDisplay.replace('+94 ', '0'), wa(), 'ghost-light', 'whatsapp')}
     </div>
   </div>
 </section>`;

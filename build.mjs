@@ -120,7 +120,7 @@ const orgSchema = {
   telephone: site.contact.hotlineTel,
   email: site.contact.email,
   areaServed: { '@type': 'Country', name: 'Sri Lanka' },
-  address: { '@type': 'PostalAddress', streetAddress: site.contact.address[1], addressLocality: 'Colombo 05', addressCountry: 'LK' },
+  address: { '@type': 'PostalAddress', streetAddress: site.contact.address.slice(0, 2).join(', '), addressLocality: 'Colombo 03', addressCountry: 'LK' },
   parentOrganization: { '@type': 'Organization', name: 'Softlogic Holdings PLC', url: site.links.group },
   sameAs: [site.links.facebook],
 };
