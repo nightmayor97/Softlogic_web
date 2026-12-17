@@ -48,23 +48,26 @@ const solutions = [
 const film = site.reels.find((r) => r.wide);
 
 const body = `
-<section class="hero has-photo">
-  <img class="hero-photo" src="assets/img/projects/hills-array.jpg" alt="">
-  <div class="hero-sky" aria-hidden="true">
-    <svg class="hero-arc" viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M-40 560 C 260 60, 900 -40, 1260 300" /></svg>
-    <span class="hero-sun"></span>
-    <span class="hero-field"></span>
+<section class="day" data-day>
+  <div class="day-sky" aria-hidden="true">
+    <div class="day-orbit">
+    <span class="day-stars"></span>
+    <svg class="day-arc" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8.00 78.00 L10.10 72.82 L12.20 67.68 L14.30 62.59 L16.40 57.60 L18.50 52.74 L20.60 48.04 L22.70 43.52 L24.80 39.21 L26.90 35.14 L29.00 31.33 L31.10 27.81 L33.20 24.60 L35.30 21.73 L37.40 19.19 L39.50 17.02 L41.60 15.23 L43.70 13.82 L45.80 12.81 L47.90 12.20 L50.00 12.00 L52.10 12.20 L54.20 12.81 L56.30 13.82 L58.40 15.23 L60.50 17.02 L62.60 19.19 L64.70 21.73 L66.80 24.60 L68.90 27.81 L71.00 31.33 L73.10 35.14 L75.20 39.21 L77.30 43.52 L79.40 48.04 L81.50 52.74 L83.60 57.60 L85.70 62.59 L87.80 67.68 L89.90 72.82 L92.00 78.00"/></svg>
+    <span class="day-sun"></span>
+    <span class="day-moon"></span>
+    </div>
+    <img class="day-ground" src="assets/img/projects/hills-array.jpg" alt="">
   </div>
-  <div class="wrap hero-in">
+  <div class="wrap hero-in day-in">
     <div class="hero-copy">
-      <p class="chip">${icon('shield', 16)}A Softlogic Group company</p>
-      <h1>Your roof can pay your <em>electricity bill</em>.</h1>
+      <p class="chip day-live"><i aria-hidden="true"></i><span data-day-clock>Live in Colombo</span></p>
+      <h1 data-day-title>The sun is up. Put it to <em>work</em>.</h1>
       <p class="lead">Softlogic Energy designs, installs and looks after solar systems for homes and businesses across Sri Lanka. One team from the first site visit to the thirtieth year.</p>
+      <p class="day-now" aria-live="polite"><strong data-day-kw>0.0 kW</strong><span data-day-line>from a typical roof right now</span></p>
       <div class="actions">
         ${btn('Calculate my savings', links.calculator, 'sun', 'arrow')}
         ${btn('Book a free site visit', links.visit, 'ghost-light')}
       </div>
-      ${checks(['30-year Softlogic warranty', '0% card instalments up to 60 months', 'Islandwide service'], 'on-dark inline')}
     </div>
 
     <form class="est-card" data-estimator="mini" action="calculator.html" method="get" aria-labelledby="est-title">
@@ -84,12 +87,18 @@ const body = `
       <p class="fine">Indicative only. Uses the ${site.estimator.tariffLabel} and assumes your solar units offset your grid units. A site visit confirms the figures.</p>
     </form>
   </div>
+  <div class="wrap day-scrub">
+    <div class="day-scrub-head"><label for="day-time">Drag the sun through the day</label><button type="button" class="day-reset" data-day-reset hidden>Back to live</button></div>
+    <input id="day-time" type="range" min="0" max="1439" step="5" value="720" data-day-range aria-label="Time of day in Colombo">
+    <div class="day-ticks" aria-hidden="true"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span></div>
+  </div>
 </section>
 
-<section class="trust" aria-label="Clients">
-  <div class="wrap trust-in">
-    <p>Trusted by homes and businesses, including</p>
+<section class="trust marquee" aria-label="Clients">
+  <p class="wrap">Trusted by homes and businesses, including</p>
+  <div class="marquee-track">
     <ul>${site.clients.map((c) => `<li>${c}</li>`).join('')}</ul>
+    <ul aria-hidden="true">${site.clients.map((c) => `<li>${c}</li>`).join('')}</ul>
   </div>
 </section>
 

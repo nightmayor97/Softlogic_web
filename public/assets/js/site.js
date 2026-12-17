@@ -253,3 +253,87 @@
     });
   });
 })();
+
+/* living sky hero: sun position, sky colour and output follow the time in Colombo */
+(function () {
+  var el = document.querySelector('[data-day]');
+  if (!el) return;
+  var RISE = 6.0, SET = 18.25;
+  var KEYS = [
+    [0, '#040818', '#0b1640', 0.3], [5.2, '#0a1030', '#2a2350', 0.34], [6.1, '#2b3a7a', '#f08a4b', 0.6],
+    [7.6, '#2f6fd6', '#a9cff7', 0.95], [12, '#1b5fd0', '#8fc4ff', 1.05], [16.2, '#2a6ad2', '#a8cdf5', 0.98],
+    [17.7, '#3a4690', '#f59a3c', 0.72], [18.5, '#1b1d4d', '#b5486a', 0.45], [19.4, '#070c26', '#111c4d', 0.32], [24, '#040818', '#0b1640', 0.3]
+  ];
+  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mix(a, b, k) { a = hex(a); b = hex(b); return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(',') + ')'; }
+  function colomboNow() {
+    try {
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var h = 0, m = 0;
+      p.forEach(function (x) { if (x.type === 'hour') h = +x.value % 24; if (x.type === 'minute') m = +x.value; });
+      return h * 60 + m;
+    } catch (e) { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  }
+  function label(min) {
+    var h = Math.floor(min / 60), m = min % 60, ap = h < 12 ? 'am' : 'pm', h12 = h % 12 || 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  var range = el.querySelector('[data-day-range]'), reset = el.querySelector('[data-day-reset]');
+  var clock = el.querySelector('[data-day-clock]'), title = el.querySelector('[data-day-title]');
+  var kwEl = el.querySelector('[data-day-kw]'), line = el.querySelector('[data-day-line]');
+  var chip = el.querySelector('.day-live'), sizeEl = el.querySelector('[data-out="size"]');
+  var live = true;
+  var TITLES = {
+    dawn: 'Sunrise. Your roof clocks <em>in</em>.',
+    day: 'The sun is up. Put it to <em>work</em>.',
+    dusk: 'Last light. Save it for <em>tonight</em>.',
+    night: 'Sun down. Lights still <em>on</em>.'
+  };
+  function paint(min) {
+    var t = min / 60, i = 0;
+    while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++;
+    var a = KEYS[i], b = KEYS[i + 1], k = (t - a[0]) / (b[0] - a[0]);
+    var lum = a[3] + (b[3] - a[3]) * k;
+    var s = el.style;
+    s.setProperty('--sky-a', mix(a[1], b[1], k));
+    s.setProperty('--sky-b', mix(a[2], b[2], k));
+    s.setProperty('--lum', lum.toFixed(3));
+    s.setProperty('--stars', Math.max(0, Math.min(1, (0.6 - lum) * 4)).toFixed(2));
+    s.setProperty('--scrim', (0.46 - lum * 0.3).toFixed(2));
+    var up = t >= RISE && t <= SET, p, f = 0;
+    if (up) {
+      p = (t - RISE) / (SET - RISE);
+      f = Math.sin(Math.PI * p);
+      s.setProperty('--sx', (8 + 84 * p).toFixed(2) + '%');
+      s.setProperty('--sy', (78 - 66 * f).toFixed(2) + '%');
+      s.setProperty('--sun-o', '1');
+      s.setProperty('--moon-o', '0');
+    } else {
+      var n = t > SET ? t - SET : t + 24 - SET;
+      p = n / (24 - SET + RISE);
+      s.setProperty('--sun-o', '0');
+      s.setProperty('--moon-o', '1');
+      s.setProperty('--mx', (45 + 50 * p).toFixed(2) + '%');
+      s.setProperty('--my', (70 - 52 * Math.sin(Math.PI * p)).toFixed(2) + '%');
+    }
+    var size = parseFloat(sizeEl && sizeEl.textContent) || 5;
+    var kw = up ? size * 0.8 * Math.pow(f, 1.2) : 0;
+    kwEl.textContent = kw.toFixed(1) + ' kW';
+    line.textContent = up
+      ? 'from a ' + size + ' kW roof ' + (live ? 'right now' : 'at ' + label(min)) + ', on a clear day'
+      : 'from the panels ' + (live ? 'right now' : 'at ' + label(min)) + '. A battery carries the home until sunrise.';
+    var phase = !up ? 'night' : t < 7.5 ? 'dawn' : t > 17 ? 'dusk' : 'day';
+    if (el.getAttribute('data-phase') !== phase) { el.setAttribute('data-phase', phase); title.innerHTML = TITLES[phase]; }
+    clock.textContent = (live ? 'Live in Colombo · ' : 'Colombo at ') + label(min);
+    chip.classList.toggle('is-held', !live);
+    reset.hidden = live;
+  }
+  function tick() { if (!live) return; var m = colomboNow(); range.value = m; paint(m); }
+  range.addEventListener('input', function () { live = false; paint(+range.value); });
+  reset.addEventListener('click', function () { live = true; tick(); });
+  var bill = el.querySelector('[data-estimator] input[type=range]');
+  if (bill) bill.addEventListener('input', function () { setTimeout(function () { paint(+range.value); }, 0); });
+  tick();
+  setTimeout(function () { paint(+range.value); }, 60);
+  setInterval(tick, 30000);
+})();
