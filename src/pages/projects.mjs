@@ -1,11 +1,11 @@
 import { site } from '../site.config.mjs';
-import { icon, btn, wa, sectionHead, pageHero, featureGrid, roofArt, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, sectionHead, pageHero, featureGrid, projCard, ctaBand } from '../ui.mjs';
 
 const body = `
 ${pageHero({
   eyebrow: 'Projects',
   title: 'More than 1,500 systems generating across Sri Lanka',
-  lead: 'Family homes, factories, offices and resorts. Every one started with a site visit and a design made for that roof.',
+  lead: 'Family homes, factories, offices and campuses. These are our own installations, and every one started with a site visit and a design made for that roof.',
   crumbs: [{ label: 'Projects' }],
   actions: btn('Start your project', 'contact.html#enquiry', 'sun', 'arrow'),
 })}
@@ -21,16 +21,7 @@ ${pageHero({
       ${[...new Set(site.projects.map((p) => p.type))].map((t) => `<button type="button" data-filter="${t}">${t}</button>`).join('')}
     </div>
     <div class="proj-grid" data-projects>
-      ${site.projects.map((p, i) => `
-      <article class="proj" data-type="${p.type}">
-        <div class="proj-media">${p.image ? `<img src="${p.image}" alt="${p.name}, ${p.place}" loading="lazy">` : roofArt(i)}<span class="proj-size">${p.size}</span></div>
-        <div class="proj-body">
-          <p class="tag">${p.type} · ${p.system}</p>
-          <h2>${p.name}</h2>
-          <p>${p.note}</p>
-          <p class="proj-place">${icon('pin', 16)}${p.place}</p>
-        </div>
-      </article>`).join('')}
+      ${site.projects.map((p) => projCard(p, 'h2')).join('')}
     </div>
   </div>
 </section>

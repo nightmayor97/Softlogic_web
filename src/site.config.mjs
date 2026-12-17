@@ -45,10 +45,24 @@ export const site = {
     { title: 'Solar as a smart investment', note: 'In Sinhala: instalments, bank loans, the monitoring app and the warranty.', image: 'assets/img/fb/reel-investment.jpg', url: 'https://www.facebook.com/reel/1176047361637059/' },
     { title: 'Softlogic Energy Wholesale', note: 'For installers and dealers: price list, quotations and orders by phone.', image: 'assets/img/fb/reel-wholesale.jpg', url: 'https://www.facebook.com/reel/4701381173427021/' },
   ],
+  // Installation photos. Captions describe only what the photo shows; add a
+  // place or system size to `note` once confirmed. `feature: true` shows it on the home page.
   projects: [
-    { name: 'Industrial hub rooftop', type: 'Industrial', size: '300 kW', system: 'On-grid', place: 'Colombo', note: 'A factory rooftop array sized to the daytime machine load, cutting grid draw through working hours.' },
-    { name: 'Hill-country residence', type: 'Residential', size: '15 kW', system: 'Hybrid', place: 'Kandy', note: 'Panels, hybrid inverter and battery storage that keep a large home running through evening peaks and power cuts.' },
-    { name: 'Eco-resort power system', type: 'Hospitality', size: 'Off-grid', system: 'Off-grid', place: 'Southern Province', note: 'Solar and storage for a resort beyond easy reach of the grid, replacing diesel generation.' },
+    { image: 'factory-aerial', type: 'Business', name: 'Factory and office rooftop', note: 'Panels across the main roof of a working industrial site.', feature: true },
+    { image: 'coastal-home', type: 'Homes', name: 'Home by the sea', note: 'A tile-roof array a short walk from the beach.', feature: true },
+    { image: 'hills-array', type: 'Business', name: 'Large rooftop array', note: 'Rows of panels across a wide sheet roof in the hills.', feature: true },
+    { image: 'green-roof-home', type: 'Homes', name: 'Town house', note: 'A compact array fitted to a sheet roof on a tight plot.' },
+    { image: 'inverter-bank', type: 'Equipment', name: 'Commercial inverters', note: 'Three inverters with labelled cabling under a weather cover.' },
+    { image: 'raised-structure-2', type: 'Homes', name: 'Raised structure on a flat roof', note: 'A steel frame carries the panels and keeps the slab usable.' },
+    { image: 'village-home', type: 'Homes', name: 'Family home', note: 'Panels on two roof faces to catch morning and afternoon sun.' },
+    { image: 'campus', type: 'Business', name: 'Campus buildings', note: 'Arrays on the tiled roofs of several buildings on one site.' },
+    { image: 'home-inverter', type: 'Equipment', name: 'Home inverter', note: 'Inverter and isolators mounted neatly beside the entrance.' },
+    { image: 'city-rooftop', type: 'Business', name: 'City rooftop', note: 'Making use of a small roof between taller buildings.' },
+    { image: 'tile-roof', type: 'Homes', name: 'Clay tile roof', note: 'Panels fixed on rails above a clay tile roof.' },
+    { image: 'coastal-home-2', type: 'Homes', name: 'Coastal rooftop', note: 'A second view of a seafront installation.' },
+    { image: 'raised-structure', type: 'Homes', name: 'Rooftop canopy', note: 'A raised array that also shades the roof terrace.' },
+    { image: 'switchgear', type: 'Equipment', name: 'Switchgear', note: 'Breakers and surge protection inside a commercial panel.' },
+    { image: 'panel-care', type: 'Homes', name: 'After-sales visit', note: 'A service visit to a seafront roof.' },
   ],
 
   // Quick estimator assumptions (shown to visitors as the basis of the estimate).

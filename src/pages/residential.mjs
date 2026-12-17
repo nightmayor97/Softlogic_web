@@ -1,6 +1,6 @@
 import { site } from '../site.config.mjs';
 import { billFromUnits } from '../calc.mjs';
-import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, photoStrip, ctaBand } from '../ui.mjs';
 
 const e = site.estimator;
 const rs = (n) => 'Rs. ' + (Math.round(n / 500) * 500).toLocaleString('en-US');
@@ -105,6 +105,16 @@ ${pageHero({
       { title: 'Installation', text: 'Most homes take a few days on site. We test everything before handover.', time: 'A few days on site' },
       { title: 'Connection and handover', text: 'Your provider changes the meter, we set up your app and show you how to read it.' },
     ])}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head-row">
+      ${sectionHead({ eyebrow: 'Our work', title: 'Homes we have fitted' })}
+      ${btn('See all projects', 'projects.html', 'outline', 'arrow')}
+    </div>
+    ${photoStrip([['coastal-home','Tile roof by the sea'],['green-roof-home','Sheet roof in town'],['village-home','Two roof faces on a family home']])}
   </div>
 </section>
 

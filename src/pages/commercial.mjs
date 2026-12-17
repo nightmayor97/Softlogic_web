@@ -1,4 +1,4 @@
-import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, photoStrip, ctaBand } from '../ui.mjs';
 
 const sectors = [
   { icon: 'factory', title: 'Factories and plants', text: 'Large roofs and steady daytime loads make manufacturing the strongest case for solar. We design around your machine schedule and maximum demand.' },
@@ -76,6 +76,16 @@ ${pageHero({
       { title: 'Construction', text: 'Phased installation around your operations, with a named project engineer on site.' },
       { title: 'Commissioning and O&M', text: 'Testing, handover, staff training and a maintenance plan with monitored performance.' },
     ])}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head-row">
+      ${sectionHead({ eyebrow: 'Our work', title: 'Business rooftops we have built' })}
+      ${btn('See all projects', 'projects.html', 'outline', 'arrow')}
+    </div>
+    ${photoStrip([['factory-aerial','Factory and office rooftop'],['inverter-bank','Commercial inverters'],['hills-array','Large sheet-roof array']])}
   </div>
 </section>
 

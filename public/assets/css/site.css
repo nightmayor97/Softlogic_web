@@ -658,3 +658,9 @@ address .ic{color:var(--sun-ink);margin-top:2px}
 .offer h3{font-size:clamp(1.375rem,2.2vw,1.75rem);margin:.2em 0 .5em}
 .offer .actions{margin:18px 0 10px}
 @media (max-width:900px){.reels{grid-template-columns:1fr 1fr}.reel-wide{grid-column:1/-1;aspect-ratio:16/9}.offer{grid-template-columns:1fr}.film{aspect-ratio:16/10}}
+.photo-strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.photo-strip figure{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.photo-strip figure:first-child{aspect-ratio:auto}
+.photo-strip img{width:100%;height:100%;object-fit:cover}
+.photo-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;color:#fff;font-weight:650;font-size:.9375rem;background:linear-gradient(180deg,rgba(6,12,34,0),rgba(6,12,34,.82))}
+@media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}.photo-strip figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}

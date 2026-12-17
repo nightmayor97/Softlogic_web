@@ -1,5 +1,5 @@
 import { site } from '../site.config.mjs';
-import { icon, btn, wa, links, sectionHead, checks, featureGrid, steps, faq, faqSchema, roofArt, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, links, sectionHead, checks, featureGrid, steps, faq, faqSchema, roofArt, projCard, ctaBand } from '../ui.mjs';
 import { homeFaq } from '../faq.mjs';
 
 const node = (x, y, ic, label, key) => `
@@ -201,16 +201,7 @@ const body = `
       ${btn('See all projects', 'projects.html', 'outline', 'arrow')}
     </div>
     <div class="proj-grid">
-      ${site.projects.map((p, i) => `
-      <article class="proj">
-        <div class="proj-media">${p.image ? `<img src="${p.image}" alt="${p.name}, ${p.place}" loading="lazy">` : roofArt(i)}<span class="proj-size">${p.size}</span></div>
-        <div class="proj-body">
-          <p class="tag">${p.type} · ${p.system}</p>
-          <h3>${p.name}</h3>
-          <p>${p.note}</p>
-          <p class="proj-place">${icon('pin', 16)}${p.place}</p>
-        </div>
-      </article>`).join('')}
+      ${site.projects.filter((p) => p.feature).map((p) => projCard(p)).join('')}
     </div>
   </div>
 </section>

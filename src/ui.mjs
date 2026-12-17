@@ -157,3 +157,19 @@ export const ctaBand = ({
     </div>
   </div>
 </section>`;
+
+// Project photos live in public/assets/img/projects/<name>.jpg
+export const photo = (name) => `assets/img/projects/${name}.jpg`;
+export const projCard = (p, h = 'h3') => `
+      <article class="proj" data-type="${p.type}">
+        <div class="proj-media"><img src="${photo(p.image)}" alt="${p.name}: ${p.note}" loading="lazy"></div>
+        <div class="proj-body">
+          <p class="tag">${p.type}</p>
+          <${h}>${p.name}</${h}>
+          <p>${p.note}</p>
+        </div>
+      </article>`;
+export const photoStrip = (items) => `
+    <div class="photo-strip">
+      ${items.map(([name, cap]) => `<figure><img src="${photo(name)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}
+    </div>`;
