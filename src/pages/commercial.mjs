@@ -1,4 +1,5 @@
 import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, photoStrip, ctaBand } from '../ui.mjs';
+import { loadLab } from '../labs.mjs';
 
 const sectors = [
   { icon: 'factory', title: 'Factories and plants', text: 'Large roofs and steady daytime loads make manufacturing the strongest case for solar. We design around your machine schedule and maximum demand.' },
@@ -55,6 +56,8 @@ ${pageHero({
     ], 'two-col card-list')}
   </div>
 </section>
+
+${loadLab()}
 
 <section class="sec">
   <div class="wrap">

@@ -120,6 +120,38 @@
   </div>
 </section>
 
+
+<section class="sec sec-navy lab-sec" id="power-cut">
+  <div class="wrap">
+    
+  <header class="sec-head ">
+    <p class="eyebrow">Try it</p>
+    <h2>Cut the power and see how long the lights stay on</h2>
+    <p class="lead">Choose what stays running and drag the battery size. The clock shows when it would run out if the cut started at 6 pm.</p>
+  </header>
+    
+    <div class="lab" data-lab="cut">
+      <div class="lab-controls">
+        <div class="lab-toggles">
+          <button type="button" class="lab-tog" data-w="60" aria-pressed="true">LED lights<small>60 W</small></button><button type="button" class="lab-tog" data-w="180" aria-pressed="true">Three fans<small>180 W</small></button><button type="button" class="lab-tog" data-w="120" aria-pressed="true">Fridge<small>120 W</small></button><button type="button" class="lab-tog" data-w="120" aria-pressed="true">Wi-Fi and TV<small>120 W</small></button><button type="button" class="lab-tog" data-w="100" aria-pressed="false">Laptop and phones<small>100 W</small></button><button type="button" class="lab-tog" data-w="200" aria-pressed="false">Water pump<small>200 W</small></button><button type="button" class="lab-tog" data-w="900" aria-pressed="false">One inverter air conditioner<small>900 W</small></button>
+        </div>
+        <label class="lab-range"><span>Battery size <output data-o="size">10 kWh</output></span>
+          <input type="range" min="5" max="20" step="2.5" value="10" data-size></label>
+      </div>
+      <div class="lab-out">
+        <div class="cut-batt" aria-hidden="true"><i data-fill></i><b data-o="hrs">0 h</b></div>
+        <div class="cut-line" aria-hidden="true"><i data-bar></i><span>6 pm</span><span>Midnight</span><span>6 am</span></div>
+        <dl class="lab-stats">
+          <div><dt>Running load</dt><dd data-o="load">0 W</dd></div>
+          <div class="hot"><dt>Backup lasts</dt><dd data-o="hours">0 hours</dd></div>
+          <div><dt>Runs until</dt><dd data-o="until">–</dd></div>
+        </dl>
+        <p class="lab-note">Indicative. Assumes a full battery with 90% usable and steady average loads. Battery sizes offered are confirmed in your proposal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     
@@ -246,5 +278,6 @@
 <script>window.SLE={"whatsapp":"94778882452","email":"info@softlogicenergy.com","estimator":{"panelWatts":580,"kwhPerKwPerMonth":110,"sqftPerPanel":25,"ssclRate":0.025,"tariffLabel":"domestic tariff effective 11 May 2026","tariff":{"low":{"upTo":60,"blocks":[[30,5],[60,9]],"fixed":[[30,80],[60,210]]},"mid":{"upTo":180,"blocks":[[60,14],[90,20],[120,28],[180,44]],"fixed":[[90,400],[120,1000],[180,1500]]},"high":{"first180":32.5,"above":100,"fixed":2500}}}};</script>
 <script src="assets/js/calc.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script>
 </body>
 </html>

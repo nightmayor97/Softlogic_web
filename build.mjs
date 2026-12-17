@@ -163,6 +163,7 @@ ${footer()}
 <script>window.SLE=${JSON.stringify({ whatsapp: site.contact.whatsapp, email: site.contact.email, estimator: site.estimator })};</script>
 <script src="assets/js/calc.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script>
 </body>
 </html>
 `;

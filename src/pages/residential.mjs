@@ -1,6 +1,7 @@
 import { site } from '../site.config.mjs';
 import { billFromUnits } from '../calc.mjs';
 import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, steps, photoStrip, ctaBand } from '../ui.mjs';
+import { homeLab } from '../labs.mjs';
 
 const e = site.estimator;
 const rs = (n) => 'Rs. ' + (Math.round(n / 500) * 500).toLocaleString('en-US');
@@ -38,6 +39,8 @@ ${pageHero({
   actions: btn('Calculate my savings', links.calculator, 'sun', 'arrow') + btn('Book a free site visit', links.visit, 'ghost-light'),
   aside,
 })}
+
+${homeLab()}
 
 <section class="sec">
   <div class="wrap">

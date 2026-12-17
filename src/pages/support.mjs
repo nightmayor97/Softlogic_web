@@ -1,6 +1,7 @@
 import { site } from '../site.config.mjs';
 import { allFaq } from '../faq.mjs';
 import { icon, btn, wa, links, sectionHead, pageHero, featureGrid, faq, faqSchema, photoStrip, ctaBand } from '../ui.mjs';
+import { fixLab } from '../labs.mjs';
 
 const groups = [...new Set(allFaq.map((f) => f.group))];
 const local = site.contact.hotline.replace('+94 ', '0');
@@ -14,6 +15,8 @@ ${pageHero({
   crumbs: [{ label: 'Support' }],
   actions: btn('Request service on WhatsApp', wa('Hello Softlogic Energy, I need service for my solar system.\nName:\nInstallation address:\nProblem:'), 'sun', 'whatsapp') + btn(`Call ${local}`, `tel:${site.contact.hotlineTel}`, 'ghost-light', 'phone'),
 })}
+
+${fixLab()}
 
 <section class="sec">
   <div class="wrap">

@@ -1,4 +1,5 @@
 import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, photoStrip, ctaBand } from '../ui.mjs';
+import { cutLab } from '../labs.mjs';
 
 const hours = [
   ['6 am', 10, 0, 'grid'], ['8 am', 45, 20, 'solar'], ['10 am', 85, 60, 'solar'], ['Noon', 100, 90, 'solar'], ['2 pm', 90, 100, 'solar'],
@@ -58,6 +59,8 @@ ${pageHero({
     ], 'card-list')}
   </div>
 </section>
+
+${cutLab()}
 
 <section class="sec">
   <div class="wrap">
