@@ -78,9 +78,10 @@ export const sectionHead = ({ eyebrow, title, lead = '', align = '', id = '' }) 
   </header>`;
 
 export const pageHero = ({ eyebrow, title, lead, actions = '', crumbs = [], aside = '', image = '' }) => `
-<section class="page-hero${aside ? ' has-aside' : ''}${image ? ' has-photo' : ''}">
-  ${image ? `<img class="hero-photo" src="assets/img/projects/${image}.jpg" alt="">` : ''}
-  <div class="hero-grid-bg" aria-hidden="true"></div>
+<section class="page-hero sky${aside ? ' has-aside' : ''}${image ? ' has-photo' : ''}" data-sky>
+  <div class="day-orbit" aria-hidden="true"><span class="day-stars"></span><span class="day-sun"></span><span class="day-moon"></span></div>
+  ${image ? `<img class="hero-photo sky-ground" src="assets/img/projects/${image}.jpg" alt="">` : ''}
+  <div class="sky-track" aria-hidden="true"><i></i></div>
   <div class="wrap page-hero-in">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${crumbs.map((c) => `<span aria-hidden="true">/</span>${c.href ? `<a href="${c.href}">${c.label}</a>` : `<span aria-current="page">${c.label}</span>`}`).join('')}</nav>
@@ -90,6 +91,7 @@ export const pageHero = ({ eyebrow, title, lead, actions = '', crumbs = [], asid
       ${actions ? `<div class="actions">${actions}</div>` : ''}
     </div>
     ${aside ? `<div class="page-hero-aside">${aside}</div>` : ''}
+    <p class="chip sky-chip day-live"><i aria-hidden="true"></i><span data-sky-clock>Live sky over Colombo</span></p>
   </div>
 </section>`;
 
