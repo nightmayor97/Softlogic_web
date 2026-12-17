@@ -12,8 +12,8 @@ export const site = {
   // Paste the live addresses here. While a value is empty, the site falls
   // back to its own page (calculator) or to a WhatsApp request (portal).
   links: {
-    customerPortal: '',            // e.g. 'https://portal.softlogicenergy.lk'
-    solarCalculator: '',           // e.g. 'https://calculator.softlogicenergy.lk'
+    customerPortal: 'https://customer.softlogicenergy.lk/#/login',            // e.g. 'https://portal.softlogicenergy.lk'
+    solarCalculator: 'https://softlogicenergy.lk/system/app/calc.php',           // e.g. 'https://calculator.softlogicenergy.lk'
     wholesale: 'https://wholesale.softlogicenergy.lk',
     facebook: 'https://www.facebook.com/softlogicenergy.lk',
     group: 'https://www.softlogic.lk/',

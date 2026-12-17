@@ -10,9 +10,10 @@ ${pageHero({
   title: 'See what solar could save you',
   lead: 'Move the slider to your monthly electricity bill. The calculator works out how many units you use, the system that would cover them and what your bill could fall to.',
   crumbs: [{ label: 'Solar calculator' }],
+  actions: full ? `<a class="btn btn-sun" href="${full}" target="_blank" rel="noopener"><span>Open the full solar calculator</span>${icon('arrowUpRight', 18)}</a><a class="btn btn-ghost-light" href="#quick"><span>Quick estimate below</span></a>` : '',
 })}
 
-<section class="sec calc-sec">
+<section class="sec calc-sec" id="quick">
   <div class="wrap">
     <form class="calc" data-estimator="full" onsubmit="return false" aria-label="Solar savings calculator">
       <div class="calc-in">
@@ -64,7 +65,7 @@ ${pageHero({
         </dl>
         <div class="calc-actions">
           <a class="btn btn-sun btn-block" data-wa-estimate href="${wa()}" target="_blank" rel="noopener">${icon('whatsapp', 18)}<span>Send this estimate and book a site visit</span></a>
-          ${full ? `<a class="btn btn-ghost-light btn-block" href="${full}" target="_blank" rel="noopener"><span>Open the full ROI and loan calculator</span>${icon('arrowUpRight', 18)}</a>` : ''}
+          ${full ? `<a class="btn btn-ghost-light btn-block" href="${full}" target="_blank" rel="noopener"><span>Open the full solar calculator</span>${icon('arrowUpRight', 18)}</a>` : ''}
         </div>
         <p class="fine">Indicative only. The 20-year figure keeps today’s tariff and allows for 0.8% lower panel output each year. It does not include the cost of the system.</p>
       </div>

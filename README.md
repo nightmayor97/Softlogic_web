@@ -35,14 +35,14 @@ In `src/site.config.mjs`:
 
 ```js
 links: {
-  customerPortal: 'https://…',   // live portal sign-in address
-  solarCalculator: 'https://…',  // live full calculator address
+  customerPortal: 'https://customer.softlogicenergy.lk/#/login',
+  solarCalculator: 'https://softlogicenergy.lk/system/app/calc.php',
 }
 ```
 
 - `customerPortal` set: every "Customer portal" button opens it, and the portal page shows a "Sign in" button.
 - `customerPortal` empty: buttons go to the portal information page, which offers "Request portal access" on WhatsApp.
-- `solarCalculator` set: the calculator page adds an "Open the full ROI and loan calculator" button. The built-in estimator stays as a quick first look.
+- `solarCalculator` set: the calculator page adds "Open the full solar calculator" buttons. The built-in estimator stays as a quick first look.
 
 Run `node build.mjs` after any change.
 
