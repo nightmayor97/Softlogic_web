@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://softlogicenergy.lk/sitemap.xml
