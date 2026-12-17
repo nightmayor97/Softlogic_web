@@ -237,3 +237,19 @@
     seen.observe(el);
   });
 })();
+
+/* featured film: load the Facebook player only when asked */
+(function () {
+  document.querySelectorAll('.player[data-video]').forEach(function (box) {
+    var b = box.querySelector('.player-btn');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(box.dataset.video) + '&show_text=false&autoplay=true&mute=0';
+      f.title = 'Softlogic Energy film';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+})();

@@ -45,6 +45,8 @@ const solutions = [
   { href: 'battery-storage.html', icon: 'battery', tag: 'Storage', title: 'Battery and hybrid', text: 'MAXMO hybrid inverters and batteries store daytime solar for the evening and keep you running through power cuts.', points: ['Backup for essential circuits', 'Use more of your own solar', 'Add to an existing system'] },
 ];
 
+const film = site.reels.find((r) => r.wide);
+
 const body = `
 <section class="hero has-photo">
   <img class="hero-photo" src="assets/img/projects/hills-array.jpg" alt="">
@@ -88,6 +90,22 @@ const body = `
   <div class="wrap trust-in">
     <p>Trusted by homes and businesses, including</p>
     <ul>${site.clients.map((c) => `<li>${c}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="film">
+  <div class="wrap film-split">
+    <div>
+      ${sectionHead({ eyebrow: 'Watch', title: 'Meet MAXMO, our hybrid system' })}
+      <p class="lead">See how a MAXMO hybrid inverter and battery keep a home running on its own solar, day and night and through power cuts.</p>
+      <div class="actions">${btn('Battery and hybrid', 'battery-storage.html', 'primary', 'arrow')}${btn('Watch on Facebook', film.url, 'outline', 'facebook')}</div>
+    </div>
+    <div class="player" data-video="${film.url}">
+      <button type="button" class="player-btn" aria-label="Play the MAXMO film">
+        <img src="${film.image}" alt="Still from the MAXMO film: a family home with rooftop solar, a MAXMO battery on the wall and an electric car charging" loading="lazy">
+        <span class="player-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -245,8 +263,8 @@ const body = `
       ${sectionHead({ eyebrow: 'From our Facebook page', title: 'See us at work', lead: 'Short films on how solar, storage and our payment plans work.', dark: true })}
       ${btn('Follow Softlogic Energy', site.links.facebook, 'ghost-light', 'facebook')}
     </div>
-    <div class="reels">
-      ${site.reels.map((r) => `<a class="reel${r.wide ? ' reel-wide' : ''}" href="${r.url}" target="_blank" rel="noopener">
+    <div class="reels reels-3">
+      ${site.reels.filter((r) => !r.wide).map((r) => `<a class="reel${r.wide ? ' reel-wide' : ''}" href="${r.url}" target="_blank" rel="noopener">
         <img src="${r.image}" alt="" loading="lazy">
         <span class="reel-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span>
         <span class="reel-cap"><strong>${r.title}</strong><small>${r.note}</small></span>
