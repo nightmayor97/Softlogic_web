@@ -1,4 +1,4 @@
-import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, links, sectionHead, pageHero, checks, featureGrid, photoStrip, ctaBand } from '../ui.mjs';
 
 const hours = [
   ['6 am', 10, 0, 'grid'], ['8 am', 45, 20, 'solar'], ['10 am', 85, 60, 'solar'], ['Noon', 100, 90, 'solar'], ['2 pm', 90, 100, 'solar'],
@@ -16,6 +16,7 @@ const aside = `
 
 const body = `
 ${pageHero({
+  image: 'home-inverter',
   eyebrow: 'Battery and hybrid',
   title: 'Keep the lights on when the grid goes off',
   lead: 'A MAXMO hybrid inverter and battery store the solar you make by day. Your home runs on it in the evening, and your essential circuits keep going through a power cut.',
@@ -92,6 +93,13 @@ ${pageHero({
         ${btn('Solar for homes', 'residential.html', 'outline', 'arrow')}
       </article>
     </div>
+  </div>
+</section>
+
+<section class="sec sec-tint">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'Installed', title: 'Inverters on site' })}
+    ${photoStrip([['home-inverter','Sunways inverter at a home entrance'],['inverter-bank','Sunways inverters at a business'],['switchgear','Protection and switchgear']])}
   </div>
 </section>
 

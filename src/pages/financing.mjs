@@ -21,6 +21,7 @@ const aside = `
 
 const body = `
 ${pageHero({
+  image: 'green-roof-home',
   eyebrow: 'Financing',
   title: 'Let the savings pay the instalments',
   lead: 'You do not need the full amount in hand to go solar. Spread the cost over months or years, and use what you save on electricity to cover the payments.',

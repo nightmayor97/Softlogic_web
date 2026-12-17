@@ -20,6 +20,7 @@ const aside = `
 
 const body = `
 ${pageHero({
+  image: 'factory-aerial',
   eyebrow: 'Solar for business',
   title: 'Fix a large part of your energy cost for 25 years',
   lead: 'Daytime tariffs are the biggest line on most industrial and commercial electricity bills. A rooftop plant generates through exactly those hours. We engineer, build and maintain it, and your finance team sees the numbers before you commit.',
@@ -45,7 +46,7 @@ ${pageHero({
     ${checks([
       'Design, supply, installation and commissioning under one contract',
       'Structural review of the roof before any panel goes up',
-      'Tier-1 panels and inverters with manufacturer warranties',
+      'Tier-1 panels and Sunways inverters with manufacturer warranties',
       'Protection, earthing and metering to utility standards',
       'Work planned around your shifts, with site safety plans',
       'Remote monitoring with generation reports for your finance team',

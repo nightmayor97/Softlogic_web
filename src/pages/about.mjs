@@ -1,8 +1,9 @@
 import { site } from '../site.config.mjs';
-import { icon, btn, links, sectionHead, pageHero, checks, featureGrid, ctaBand } from '../ui.mjs';
+import { icon, btn, links, sectionHead, pageHero, checks, featureGrid, photoStrip, ctaBand } from '../ui.mjs';
 
 const body = `
 ${pageHero({
+  image: 'hills-array',
   eyebrow: 'About us',
   title: 'Clean, reliable and affordable energy for Sri Lanka',
   lead: 'Softlogic Energy is the solar and energy company of the Softlogic Group. We design, supply, install and maintain solar systems for homes and businesses across the island.',
@@ -44,7 +45,7 @@ ${pageHero({
     ${sectionHead({ eyebrow: 'How we work', title: 'Four commitments to every customer' })}
     ${featureGrid([
       { icon: 'compass', title: 'Honest sizing', text: 'We recommend the system your bill and roof justify, and we show you the assumptions behind every figure.' },
-      { icon: 'panel', title: 'Quality equipment', text: 'Tier-1 panels, German technology and proven inverters and batteries, installed to one standard.' },
+      { icon: 'panel', title: 'Quality equipment', text: 'Tier-1 panels, Sunways and MAXMO inverters and MAXMO batteries, installed to one standard.' },
       { icon: 'users', title: 'People who stay with you', text: 'One team from proposal to handover, and a service desk that knows your installation.' },
       { icon: 'leaf', title: 'A cleaner grid', text: 'Every unit generated on a roof is a unit that does not have to be generated from imported fuel.' },
     ], 4)}
@@ -85,6 +86,13 @@ ${pageHero({
       <p>Installers and dealers can buy panels, inverters and batteries through Softlogic Energy Wholesale.</p>
       ${btn('Wholesale for installers', 'products.html#wholesale', 'outline', 'arrow')}
     </article>
+  </div>
+</section>
+
+<section class="sec sec-tint">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'On site', title: 'Our installations' })}
+    ${photoStrip([['factory-aerial','Factory and office rooftop'],['raised-structure','Raised structure over a flat roof'],['tile-roof','Tile roof with flush rails']])}
   </div>
 </section>
 

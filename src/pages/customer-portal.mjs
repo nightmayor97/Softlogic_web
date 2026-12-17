@@ -22,6 +22,7 @@ const aside = `
 
 const body = `
 ${pageHero({
+  image: 'village-home',
   eyebrow: 'Customer portal',
   title: 'Your solar system, in one place',
   lead: 'The customer portal is for Softlogic Energy customers. Follow your installation, keep your documents to hand and reach our service team without waiting on the phone.',

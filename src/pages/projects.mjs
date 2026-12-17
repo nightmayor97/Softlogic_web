@@ -3,6 +3,7 @@ import { icon, btn, wa, sectionHead, pageHero, featureGrid, projCard, ctaBand } 
 
 const body = `
 ${pageHero({
+  image: 'raised-structure',
   eyebrow: 'Projects',
   title: 'More than 1,500 systems generating across Sri Lanka',
   lead: 'Family homes, factories, offices and campuses. These are our own installations, and every one started with a site visit and a design made for that roof.',

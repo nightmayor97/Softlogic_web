@@ -664,3 +664,12 @@ address .ic{color:var(--sun-ink);margin-top:2px}
 .photo-strip img{width:100%;height:100%;object-fit:cover}
 .photo-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;color:#fff;font-weight:650;font-size:.9375rem;background:linear-gradient(180deg,rgba(6,12,34,0),rgba(6,12,34,.82))}
 @media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}.photo-strip figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+
+/* real photos behind heroes and the call-to-action band */
+.hero-photo{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover}
+.page-hero.has-photo::before,.hero.has-photo::before,.cta-band.has-photo::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,13,38,.96) 0%,rgba(11,22,64,.82) 40%,rgba(11,22,64,.28) 100%)}
+.hero.has-photo::before{background:linear-gradient(90deg,rgba(6,13,38,.96) 0%,rgba(11,22,64,.8) 44%,rgba(11,22,64,.32) 100%),linear-gradient(0deg,rgba(6,13,38,.7),rgba(6,13,38,0) 40%)}
+.hero.has-photo .hero-field{display:none}
+.cta-band.has-photo::after{background:linear-gradient(90deg,rgba(6,13,38,.95),rgba(11,22,64,.78))}
+.cta-band.has-photo::before{z-index:-1}
+@media (max-width:900px){.page-hero.has-photo::before,.hero.has-photo::before{background:rgba(8,16,48,.88)}}

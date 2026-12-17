@@ -6,6 +6,7 @@ const full = links.fullCalculator;
 
 const body = `
 ${pageHero({
+  image: 'coastal-home-2',
   eyebrow: 'Solar calculator',
   title: 'See what solar could save you',
   lead: 'Move the slider to your monthly electricity bill. The calculator works out how many units you use, the system that would cover them and what your bill could fall to.',

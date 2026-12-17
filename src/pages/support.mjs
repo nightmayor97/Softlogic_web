@@ -1,12 +1,13 @@
 import { site } from '../site.config.mjs';
 import { allFaq } from '../faq.mjs';
-import { icon, btn, wa, links, sectionHead, pageHero, featureGrid, faq, faqSchema, ctaBand } from '../ui.mjs';
+import { icon, btn, wa, links, sectionHead, pageHero, featureGrid, faq, faqSchema, photoStrip, ctaBand } from '../ui.mjs';
 
 const groups = [...new Set(allFaq.map((f) => f.group))];
 const local = site.contact.hotline.replace('+94 ', '0');
 
 const body = `
 ${pageHero({
+  image: 'raised-structure-2',
   eyebrow: 'Service and warranty',
   title: 'We look after your system for as long as you own it',
   lead: 'Solar needs little attention, but when something does need a look you should be able to reach someone quickly. Here is how to get help, what your warranty covers and how to keep your system at its best.',
@@ -68,6 +69,13 @@ ${pageHero({
     <div class="faq-groups">
       ${groups.map((g) => `<div class="faq-group"><h3>${g}</h3>${faq(allFaq.filter((f) => f.group === g))}</div>`).join('')}
     </div>
+  </div>
+</section>
+
+<section class="sec sec-tint">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'In the field', title: 'Systems we look after' })}
+    ${photoStrip([['panel-care','Panels on a ridge roof by the coast'],['switchgear','Labelled switchgear and protection'],['inverter-bank','Sunways commercial inverters']])}
   </div>
 </section>
 

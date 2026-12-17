@@ -7,6 +7,7 @@ const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompon
 
 const body = `
 ${pageHero({
+  image: 'city-rooftop',
   eyebrow: 'Contact',
   title: 'Talk to a solar consultant',
   lead: 'Ask a question, request a quotation or book a free site visit. Message us on WhatsApp for the quickest reply.',

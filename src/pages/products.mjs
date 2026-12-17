@@ -5,8 +5,8 @@ const e = site.estimator;
 const products = [
   { id: 'panels', icon: 'panel', image: 'assets/img/projects/hills-array.jpg', alt: 'Rows of solar panels on a large roof, with forested hills behind', tag: 'Solar panels', title: 'Tier-1 solar modules', text: `High-efficiency ${e.panelWatts} W class panels from Tier-1 manufacturers. More power from each panel means fewer panels, less roof and less mounting for the same system size.`,
     specs: [['Power class', `${e.panelWatts} W`], ['Module efficiency', 'About 22%'], ['Space per panel', `About ${e.sqftPerPanel} sq ft`], ['Built for', 'Heat, humidity and coastal air']] },
-  { id: 'inverters', icon: 'bolt', image: 'assets/img/projects/home-inverter.jpg', alt: 'An inverter and isolators mounted on the outside wall of a home', tag: 'Inverters', title: 'On-grid and hybrid inverters', text: 'The inverter turns the panels’ direct current into the power your home uses, and decides where each unit goes. We fit on-grid string inverters and MAXMO hybrid inverters, matched to your supply.',
-    specs: [['Types', 'On-grid string, hybrid'], ['Supply', 'Single-phase and three-phase'], ['Monitoring', 'Built in, by phone app'], ['Hybrid range', 'MAXMO']] },
+  { id: 'inverters', icon: 'bolt', image: 'assets/img/projects/home-inverter.jpg', alt: 'A Sunways inverter and isolators mounted on the outside wall of a home', tag: 'Inverters', title: 'Sunways and MAXMO inverters', text: 'The inverter turns the panels’ direct current into the power your home uses, and decides where each unit goes. Our inverter brands are Sunways and MAXMO: Sunways for on-grid systems and MAXMO for hybrid systems with a battery, each matched to your supply.',
+    specs: [['Types', 'On-grid string, hybrid'], ['Supply', 'Single-phase and three-phase'], ['Monitoring', 'Built in, by phone app'], ['Brands', 'Sunways, MAXMO']] },
   { id: 'batteries', icon: 'battery', image: 'assets/img/fb/maxmo-home.jpg', alt: 'Illustration from the MAXMO film: a family home with rooftop solar, a MAXMO battery on the wall and an electric car charging', tag: 'Battery storage', title: 'MAXMO battery storage', text: 'Battery storage paired with the MAXMO hybrid inverter. It holds your midday surplus for the evening and supplies your essential circuits when the grid fails.',
     specs: [['Works with', 'MAXMO hybrid inverter'], ['Changeover', 'Automatic on grid failure'], ['Charging', 'Solar first, grid optional'], ['Expandable', 'Ask your engineer']] },
   { id: 'mounting', icon: 'wrench', image: 'assets/img/projects/structure-underside.jpg', alt: 'The steel structure and tidy cabling underneath a raised solar array', tag: 'Mounting and protection', title: 'Structure, cabling and protection', text: 'What you do not see matters as much as the panels. Corrosion-resistant mounting for tile, sheet and concrete roofs, solar-rated DC cable, surge protection, isolators and proper earthing.',
@@ -17,9 +17,10 @@ const products = [
 
 const body = `
 ${pageHero({
+  image: 'inverter-bank',
   eyebrow: 'Products',
   title: 'Equipment chosen to last on a Sri Lankan roof',
-  lead: 'A solar system works outdoors every day for decades. We use Tier-1 panels, German technology and MAXMO hybrid systems, and we back the whole installation with a 30-year Softlogic warranty.',
+  lead: 'A solar system works outdoors every day for decades. We use Tier-1 panels, Sunways inverters and MAXMO hybrid systems, and we back the whole installation with a 30-year Softlogic warranty.',
   crumbs: [{ label: 'Products' }],
   actions: btn('Ask for a quotation', wa('Hello Softlogic Energy, I would like a quotation for a solar system.'), 'sun', 'whatsapp') + btn('Wholesale for installers', '#wholesale', 'ghost-light'),
 })}
@@ -61,6 +62,6 @@ ${ctaBand()}
 export default {
   slug: 'products.html',
   title: 'Solar panels, inverters and batteries',
-  description: 'Tier-1 solar panels, on-grid and MAXMO hybrid inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.',
+  description: 'Tier-1 solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.',
   body,
 };

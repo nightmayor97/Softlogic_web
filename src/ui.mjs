@@ -77,8 +77,9 @@ export const sectionHead = ({ eyebrow, title, lead = '', align = '', id = '' }) 
     ${lead ? `<p class="lead">${lead}</p>` : ''}
   </header>`;
 
-export const pageHero = ({ eyebrow, title, lead, actions = '', crumbs = [], aside = '' }) => `
-<section class="page-hero${aside ? ' has-aside' : ''}">
+export const pageHero = ({ eyebrow, title, lead, actions = '', crumbs = [], aside = '', image = '' }) => `
+<section class="page-hero${aside ? ' has-aside' : ''}${image ? ' has-photo' : ''}">
+  ${image ? `<img class="hero-photo" src="assets/img/projects/${image}.jpg" alt="">` : ''}
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="wrap page-hero-in">
     <div>
@@ -145,7 +146,8 @@ export const ctaBand = ({
   title = 'Find out what your roof can save',
   text = 'Tell us about your property and your electricity bill. An engineer visits, measures the roof and gives you a clear proposal. The visit is free.',
 } = {}) => `
-<section class="cta-band">
+<section class="cta-band has-photo">
+  <img class="hero-photo" src="assets/img/projects/panel-care.jpg" alt="" loading="lazy">
   <div class="wrap cta-in">
     <div>
       <h2>${title}</h2>

@@ -46,7 +46,8 @@ const solutions = [
 ];
 
 const body = `
-<section class="hero">
+<section class="hero has-photo">
+  <img class="hero-photo" src="assets/img/projects/hills-array.jpg" alt="">
   <div class="hero-sky" aria-hidden="true">
     <svg class="hero-arc" viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M-40 560 C 260 60, 900 -40, 1260 300" /></svg>
     <span class="hero-sun"></span>
@@ -119,7 +120,7 @@ const body = `
       { icon: 'shield', title: '30-year Softlogic warranty', text: 'Your system is covered by a warranty from a group you already know. The cover for each component is written into your proposal.' },
       { icon: 'card', title: 'Payment plans that fit', text: 'Spread the cost with 0% credit card instalments for up to 60 months, or with a bank loan arranged with our help.' },
       { icon: 'compass', title: 'Engineered for your roof', text: 'An engineer measures the roof, checks shading and studies your bills before proposing a size. Nothing is sold from a price list alone.' },
-      { icon: 'panel', title: 'Proven equipment', text: 'Tier-1 panels, German technology and MAXMO hybrid inverters and batteries, chosen for Sri Lankan heat, humidity and coastal air.' },
+      { icon: 'panel', title: 'Proven equipment', text: 'Tier-1 panels, Sunways inverters and MAXMO hybrid inverters and batteries, chosen for Sri Lankan heat, humidity and coastal air.' },
       { icon: 'app', title: 'See every unit you generate', text: 'A phone app shows what your panels are producing right now, and how today compares with last week or last year.' },
       { icon: 'wrench', title: 'Service after the sale', text: 'Our own service team handles cleaning advice, inspections and repairs islandwide. Raise a request through the customer portal or by phone.' },
     ])}
