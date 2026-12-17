@@ -635,3 +635,26 @@ address .ic{color:var(--sun-ink);margin-top:2px}
 }
 @media (max-width:520px){.flow-tabs{width:100%;justify-self:stretch}.flow-tabs button{flex:1;justify-content:center;padding:9px 6px;font-size:.8125rem;gap:5px}.flow-tabs button svg{width:15px;height:15px}}
 .steps + .actions,.steps-row + .actions{margin-top:44px}
+/* Photos and films from the Facebook page */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head-row .sec-head{margin-bottom:0}
+.reels{display:grid;grid-template-columns:2.1fr 1fr 1fr 1fr;gap:16px}
+.reel,.film{position:relative;display:block;border-radius:20px;overflow:hidden;background:#0a1433;color:#fff;isolation:isolate}
+.reel{aspect-ratio:9/16}
+.reel-wide{aspect-ratio:auto}
+.reel img,.film img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.reel:hover img,.film:hover img{transform:scale(1.04)}
+.reel::after,.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,34,0) 45%,rgba(6,12,34,.88));z-index:1}
+.reel-play{position:absolute;left:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--navy-deep);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.reel-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:4px}
+.reel-cap strong{font-family:var(--display);font-size:1.0625rem;line-height:1.2}
+.reel-cap small{font-size:.8125rem;line-height:1.4;color:rgba(255,255,255,.82)}
+.film{margin-top:48px;aspect-ratio:16/8}
+.film .reel-cap strong{font-size:1.375rem}
+.prod-art.has-photo::before,.prod-art.has-photo::after{display:none}
+.prod-art.has-photo img{width:100%;height:100%;object-fit:cover}
+.offer{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:48px;padding:clamp(18px,2.5vw,28px);background:#fff;border:1px solid var(--line);border-radius:24px}
+.offer img{width:100%;height:auto;border-radius:16px}
+.offer h3{font-size:clamp(1.375rem,2.2vw,1.75rem);margin:.2em 0 .5em}
+.offer .actions{margin:18px 0 10px}
+@media (max-width:900px){.reels{grid-template-columns:1fr 1fr}.reel-wide{grid-column:1/-1;aspect-ratio:16/9}.offer{grid-template-columns:1fr}.film{aspect-ratio:16/10}}

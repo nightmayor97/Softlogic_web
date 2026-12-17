@@ -52,6 +52,17 @@ ${pageHero({
         ${checks(['Payback and cash flow modelling', 'Support with lender documents', 'Options discussed at feasibility stage'])}
       </article>
     </div>
+    <div class="offer">
+      <img src="assets/img/fb/hnb-offer.jpg" alt="Softlogic Energy and HNB Credit Cards: 0% interest for up to 24 months" loading="lazy" width="900" height="900">
+      <div>
+        <p class="eyebrow">Bank partner</p>
+        <h3>0% for up to 24 months with HNB credit cards</h3>
+        <p>Softlogic Energy has partnered with Hatton National Bank. HNB credit cardholders can pay for a solar system in interest-free instalments for up to 24 months, and HNB also offers dedicated solar financing.</p>
+        ${checks(['Interest-free instalments on HNB credit cards', 'Dedicated HNB solar financing', 'Subject to HNB eligibility, terms and conditions'])}
+        <div class="actions">${btn('Ask about the HNB plan', wa('Hello Softlogic Energy, I would like to know more about the HNB credit card instalment plan for solar.'), 'primary', 'whatsapp')}</div>
+        <p class="fine">The offer period is shown on the notice. Ask us whether it is still running.</p>
+      </div>
+    </div>
     <p class="fine center">Card plans depend on your card issuer and current offers. Loans are subject to your bank’s approval, rates and fees. Ask us which banks and cards are included at present.</p>
   </div>
 </section>

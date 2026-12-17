@@ -32,6 +32,11 @@ ${pageHero({
       { icon: 'sun', title: 'Use your own solar at night', text: 'Instead of sending midday surplus to the grid, you store it and use it during the evening, when households use the most.' },
       { icon: 'chart', title: 'Protection from tariff changes', text: 'The more of your own power you use, the less a change in tariffs or export rates affects you.' },
     ])}
+    <a class="film" href="https://www.facebook.com/reel/3043063842725046/" target="_blank" rel="noopener">
+      <img src="assets/img/fb/maxmo-home.jpg" alt="Illustration from the MAXMO film: a family home with rooftop solar, a MAXMO battery on the wall and an electric car charging" loading="lazy" width="960" height="540">
+      <span class="reel-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+      <span class="reel-cap"><strong>Watch the MAXMO film</strong><small>On our Facebook page</small></span>
+    </a>
   </div>
 </section>
 

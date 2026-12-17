@@ -38,6 +38,13 @@ export const site = {
   clients: ['Ceytec Packing', 'Lanka Indian Oil', 'Softlogic Retail', 'ODEL PLC', 'Asiri Health'],
 
   // Featured projects. Add `image: 'assets/img/projects/file.jpg'` to show a photo.
+  // Videos from the company Facebook page, shown on the home page.
+  reels: [
+    { title: 'Meet MAXMO', note: 'Hybrid inverter and battery that keep a home running through power cuts.', image: 'assets/img/fb/maxmo-home.jpg', url: 'https://www.facebook.com/reel/3043063842725046/', wide: true },
+    { title: 'The right solar partner', note: 'Quality installation, flexible payment and a 30-year Softlogic warranty.', image: 'assets/img/fb/reel-partner.jpg', url: 'https://www.facebook.com/reel/1891944318666877/' },
+    { title: 'Solar as a smart investment', note: 'In Sinhala: instalments, bank loans, the monitoring app and the warranty.', image: 'assets/img/fb/reel-investment.jpg', url: 'https://www.facebook.com/reel/1176047361637059/' },
+    { title: 'Softlogic Energy Wholesale', note: 'For installers and dealers: price list, quotations and orders by phone.', image: 'assets/img/fb/reel-wholesale.jpg', url: 'https://www.facebook.com/reel/4701381173427021/' },
+  ],
   projects: [
     { name: 'Industrial hub rooftop', type: 'Industrial', size: '300 kW', system: 'On-grid', place: 'Colombo', note: 'A factory rooftop array sized to the daytime machine load, cutting grid draw through working hours.' },
     { name: 'Hill-country residence', type: 'Residential', size: '15 kW', system: 'Hybrid', place: 'Kandy', note: 'Panels, hybrid inverter and battery storage that keep a large home running through evening peaks and power cuts.' },

@@ -247,6 +247,22 @@ const body = `
   </div>
 </section>
 
+<section class="sec sec-dark" id="videos">
+  <div class="wrap">
+    <div class="head-row">
+      ${sectionHead({ eyebrow: 'From our Facebook page', title: 'See us at work', lead: 'Short films on how solar, storage and our payment plans work.', dark: true })}
+      ${btn('Follow Softlogic Energy', site.links.facebook, 'ghost-light', 'facebook')}
+    </div>
+    <div class="reels">
+      ${site.reels.map((r) => `<a class="reel${r.wide ? ' reel-wide' : ''}" href="${r.url}" target="_blank" rel="noopener">
+        <img src="${r.image}" alt="" loading="lazy">
+        <span class="reel-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+        <span class="reel-cap"><strong>${r.title}</strong><small>${r.note}</small></span>
+      </a>`).join('')}
+    </div>
+  </div>
+</section>
+
 <section class="sec sec-tint" id="faq">
   <div class="wrap narrow-split">
     <div>

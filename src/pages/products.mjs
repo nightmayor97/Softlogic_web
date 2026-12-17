@@ -7,7 +7,7 @@ const products = [
     specs: [['Power class', `${e.panelWatts} W`], ['Module efficiency', 'About 22%'], ['Space per panel', `About ${e.sqftPerPanel} sq ft`], ['Built for', 'Heat, humidity and coastal air']] },
   { id: 'inverters', icon: 'bolt', tag: 'Inverters', title: 'On-grid and hybrid inverters', text: 'The inverter turns the panels’ direct current into the power your home uses, and decides where each unit goes. We fit on-grid string inverters and MAXMO hybrid inverters, matched to your supply.',
     specs: [['Types', 'On-grid string, hybrid'], ['Supply', 'Single-phase and three-phase'], ['Monitoring', 'Built in, by phone app'], ['Hybrid range', 'MAXMO']] },
-  { id: 'batteries', icon: 'battery', tag: 'Battery storage', title: 'MAXMO battery storage', text: 'Battery storage paired with the MAXMO hybrid inverter. It holds your midday surplus for the evening and supplies your essential circuits when the grid fails.',
+  { id: 'batteries', icon: 'battery', image: 'assets/img/fb/maxmo-home.jpg', alt: 'Illustration from the MAXMO film: a family home with rooftop solar, a MAXMO battery on the wall and an electric car charging', tag: 'Battery storage', title: 'MAXMO battery storage', text: 'Battery storage paired with the MAXMO hybrid inverter. It holds your midday surplus for the evening and supplies your essential circuits when the grid fails.',
     specs: [['Works with', 'MAXMO hybrid inverter'], ['Changeover', 'Automatic on grid failure'], ['Charging', 'Solar first, grid optional'], ['Expandable', 'Ask your engineer']] },
   { id: 'mounting', icon: 'wrench', tag: 'Mounting and protection', title: 'Structure, cabling and protection', text: 'What you do not see matters as much as the panels. Corrosion-resistant mounting for tile, sheet and concrete roofs, solar-rated DC cable, surge protection, isolators and proper earthing.',
     specs: [['Roof types', 'Tile, sheet, concrete'], ['Mounting', 'Corrosion-resistant rails and clamps'], ['Protection', 'DC and AC surge protection'], ['Safety', 'Isolators and earthing to standard']] },
@@ -30,7 +30,7 @@ ${pageHero({
   <div class="wrap prod-list">
     ${products.map((p, i) => `
     <article class="prod${i % 2 ? ' flip' : ''}" id="${p.id}">
-      <div class="prod-art" aria-hidden="true"><span class="prod-ic">${icon(p.icon, 72)}</span></div>
+      ${p.image ? `<div class="prod-art has-photo"><img src="${p.image}" alt="${p.alt}" loading="lazy"></div>` : `<div class="prod-art" aria-hidden="true"><span class="prod-ic">${icon(p.icon, 72)}</span></div>`}
       <div class="prod-body">
         <p class="tag">${p.tag}</p>
         <h2>${p.title}</h2>
