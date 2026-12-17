@@ -1,5 +1,6 @@
 import { site } from '../site.config.mjs';
 import { icon, btn, wa, links, sectionHead, pageHero } from '../ui.mjs';
+import { roofLab } from '../labs.mjs';
 
 const c = site.contact;
 const local = c.hotline.replace('+94 ', '0');
@@ -24,6 +25,8 @@ ${pageHero({
     </div>
   </div>
 </section>
+
+${roofLab()}
 
 <section class="sec sec-tint" id="enquiry">
   <div class="wrap contact-grid">

@@ -1,5 +1,6 @@
 import { site } from '../site.config.mjs';
 import { icon, btn, wa, links, sectionHead, pageHero, checks, ctaBand } from '../ui.mjs';
+import { rayLab } from '../labs.mjs';
 
 const e = site.estimator;
 const products = [
@@ -24,6 +25,8 @@ ${pageHero({
   crumbs: [{ label: 'Products' }],
   actions: btn('Ask for a quotation', wa('Hello Softlogic Energy, I would like a quotation for a solar system.'), 'sun', 'whatsapp') + btn('Wholesale for installers', '#wholesale', 'ghost-light'),
 })}
+
+${rayLab()}
 
 <nav class="subnav" aria-label="Product categories"><div class="wrap">${products.map((p) => `<a href="#${p.id}">${icon(p.icon, 18)}${p.tag}</a>`).join('')}</div></nav>
 

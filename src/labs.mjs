@@ -128,3 +128,99 @@ export const fixLab = () => lab('diagnose', {
         <p class="lab-note">General first checks. They do not replace an inspection by a technician.</p>
       </div>
     </div>`);
+
+// ---- Products: follow one ray of sunlight through the system ----
+const stops = [
+  ['sun', 'Sunlight', 'Sri Lanka sits close to the equator, so the sun is strong all year round. That light is the fuel, and it is free.', '', ''],
+  ['panel', 'Panels', 'Cells in the panel turn light into direct current electricity. Nothing moves and nothing burns.', '#panels', 'See our panels'],
+  ['bolt', 'Inverter', 'The inverter turns direct current into the alternating current your building uses. Our inverter brands are Sunways and MAXMO.', '#inverters', 'See our inverters'],
+  ['battery', 'Battery', 'On a hybrid system, power you do not use straight away charges the battery for the evening and for power cuts.', '#batteries', 'See battery storage'],
+  ['home', 'Your building', 'Your appliances use the solar power first. Anything extra goes out to the grid, and the grid fills in when you need more.', '#mounting', 'See how it is fixed to the roof'],
+  ['app', 'The app', 'The monitoring app shows what the system is generating, so a drop is noticed early.', '#monitoring', 'See monitoring'],
+];
+
+export const rayLab = () => lab('follow-the-ray', {
+  eyebrow: 'Try it', title: 'Follow one ray of sunlight through the system',
+  lead: 'Tap each stop, or press play, to see what every piece of equipment does with the light.',
+}, `
+    <div class="lab lab-ray" data-lab="ray">
+      <div class="ray-track">
+        <div class="ray-line" aria-hidden="true"><i data-ray-fill></i><b data-ray-dot></b></div>
+        <div class="ray-stops" role="group" aria-label="Stops along the system">
+          ${stops.map(([ic, n], i) => `<button type="button" class="ray-stop" data-ray="${i}" aria-pressed="${i === 0}"><span>${icon(ic, 24)}</span>${n}</button>`).join('')}
+        </div>
+      </div>
+      <div class="lab-out">
+        ${stops.map(([, n, t, href, label], i) => `<div class="fix-panel" data-ray-panel="${i}"${i ? ' hidden' : ''}><p class="ray-n">Stop ${i + 1} of ${stops.length}</p><h3>${n}</h3><p>${t}</p>${href ? `<p><a class="ray-link" href="${href}">${label} ${icon('arrow', 16)}</a></p>` : ''}</div>`).join('')}
+        <div class="ray-ctl"><button type="button" class="btn btn-sun" data-ray-play><span>Play the journey</span></button><button type="button" class="btn btn-quiet" data-ray-next><span>Next stop</span></button></div>
+      </div>
+    </div>`);
+
+// ---- Financing: watch the system pay itself off ----
+export const payLab = () => lab('payback', {
+  eyebrow: 'Try it', title: 'Watch the system pay itself off, month by month',
+  lead: 'Enter your bill and the price from your quotation. Each dot is one month of the next ten years.',
+}, `
+    <div class="lab" data-lab="pay">
+      <div class="lab-controls">
+        <label class="lab-range"><span>Monthly electricity bill <output data-o="bill">Rs. 25,000</output></span>
+          <input type="range" min="5000" max="150000" step="1000" value="25000" data-bill></label>
+        <label class="lab-field"><span>System price from your quotation (Rs.)</span>
+          <input type="number" inputmode="numeric" min="100000" step="50000" value="800000" data-price></label>
+        <ul class="lab-key"><li class="k-sun">Months paying the system back</li><li class="k-leaf">Months of saving after that</li></ul>
+      </div>
+      <div class="lab-out">
+        <div class="pay-dots" data-dots aria-hidden="true"></div>
+        <dl class="lab-stats">
+          <div><dt>Estimated saving</dt><dd data-o="save">Rs. 0 a month</dd></div>
+          <div class="hot"><dt>Pays for itself in</dt><dd data-o="back">–</dd></div>
+          <div><dt>Ahead after 10 years</dt><dd data-o="ahead">–</dd></div>
+        </dl>
+        <p class="lab-note">Estimate only. The price shown is an example until you enter your own. Assumes today’s domestic tariff and the same electricity use every month, with no finance cost.</p>
+      </div>
+    </div>`);
+
+// ---- About: what the installed rooftops are doing right now ----
+export const fleetLab = (mw) => lab('right-now', {
+  eyebrow: 'Right now', title: 'What our rooftops are doing while you read this',
+  lead: `An estimate for the ${mw} MW and more that we have installed, following the sun over Sri Lanka at this moment.`,
+}, `
+    <div class="lab lab-fleet" data-lab="fleet" data-mw="${mw}">
+      <div class="fleet-big"><p data-o="state">Generating now</p><strong data-o="now">0 kW</strong><span>estimated output at this moment</span></div>
+      <div class="lab-out">
+        <dl class="lab-stats">
+          <div class="hot"><dt>Since you opened this page</dt><dd data-o="since">0 units</dd></div>
+          <div><dt>Today so far</dt><dd data-o="today">0 units</dd></div>
+          <div><dt>Homes that could run for a month on it</dt><dd data-o="homes">0</dd></div>
+        </dl>
+        <p class="lab-note">Estimate, not meter readings. Based on ${mw} MW installed and an average day of 3.7 units per kW. A home is counted at 150 units a month.</p>
+      </div>
+    </div>`);
+
+// ---- Contact: describe the roof in a few taps ----
+const chipRow = (group, label, items) => `
+        <div class="roof-q"><p>${label}</p><div class="lab-toggles lab-radio" data-group="${group}" role="group" aria-label="${label}">
+          ${items.map((n) => `<button type="button" class="lab-tog" aria-pressed="false">${n}</button>`).join('')}
+        </div></div>`;
+
+export const roofLab = () => lab('describe-your-roof', {
+  eyebrow: 'Try it', title: 'Describe your roof in four taps',
+  lead: 'No tape measure needed. Tell us what the roof is like and which way it faces, and the engineer arrives prepared.',
+}, `
+    <div class="lab" data-lab="roof">
+      <div class="lab-controls">
+        ${chipRow('type', 'What is the roof made of?', ['Clay tile', 'Metal or asbestos sheet', 'Concrete slab', 'Open land, no roof'])}
+        ${chipRow('shade', 'How much shade falls on it?', ['None', 'A little, morning or evening', 'A lot'])}
+        ${chipRow('floors', 'How many floors?', ['One', 'Two', 'Three or more'])}
+      </div>
+      <div class="lab-out">
+        <p class="roof-ask">Which way does the roof face? Turn the needle.</p>
+        <div class="compass" data-group="face" role="group" aria-label="Direction the roof faces">
+          <i class="needle" data-needle aria-hidden="true"></i>
+          ${['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'].map((d, i) => `<button type="button" class="lab-tog" style="--a:${i * 45}deg" aria-pressed="false" aria-label="${d}" data-dir="${d}">${d.split('-').map((w) => w[0].toUpperCase()).join('')}</button>`).join('')}
+        </div>
+        <p class="roof-sum" data-o="sum" aria-live="polite">Tap the answers and your roof description builds here.</p>
+        <a class="btn btn-sun" data-o="wa" target="_blank" rel="noopener" href="#">${icon('whatsapp', 18)}<span>Send my roof to an engineer</span></a>
+        <p class="lab-note">Any direction can work in Sri Lanka. The engineer confirms the layout at the free site visit.</p>
+      </div>
+    </div>`);

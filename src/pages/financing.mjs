@@ -1,4 +1,5 @@
 import { icon, btn, wa, links, sectionHead, pageHero, checks, steps, ctaBand } from '../ui.mjs';
+import { payLab } from '../labs.mjs';
 
 const aside = `
 <form class="est-card loan" data-loan aria-labelledby="loan-title" onsubmit="return false">
@@ -67,6 +68,8 @@ ${pageHero({
     <p class="fine center">Card plans depend on your card issuer and current offers. Loans are subject to your bank’s approval, rates and fees. Ask us which banks and cards are included at present.</p>
   </div>
 </section>
+
+${payLab()}
 
 <section class="sec sec-tint">
   <div class="wrap split">

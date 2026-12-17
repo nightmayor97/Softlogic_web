@@ -137,6 +137,37 @@
   </div>
 </section>
 
+
+<section class="sec sec-navy lab-sec" id="payback">
+  <div class="wrap">
+    
+  <header class="sec-head ">
+    <p class="eyebrow">Try it</p>
+    <h2>Watch the system pay itself off, month by month</h2>
+    <p class="lead">Enter your bill and the price from your quotation. Each dot is one month of the next ten years.</p>
+  </header>
+    
+    <div class="lab" data-lab="pay">
+      <div class="lab-controls">
+        <label class="lab-range"><span>Monthly electricity bill <output data-o="bill">Rs. 25,000</output></span>
+          <input type="range" min="5000" max="150000" step="1000" value="25000" data-bill></label>
+        <label class="lab-field"><span>System price from your quotation (Rs.)</span>
+          <input type="number" inputmode="numeric" min="100000" step="50000" value="800000" data-price></label>
+        <ul class="lab-key"><li class="k-sun">Months paying the system back</li><li class="k-leaf">Months of saving after that</li></ul>
+      </div>
+      <div class="lab-out">
+        <div class="pay-dots" data-dots aria-hidden="true"></div>
+        <dl class="lab-stats">
+          <div><dt>Estimated saving</dt><dd data-o="save">Rs. 0 a month</dd></div>
+          <div class="hot"><dt>Pays for itself in</dt><dd data-o="back">–</dd></div>
+          <div><dt>Ahead after 10 years</dt><dd data-o="ahead">–</dd></div>
+        </dl>
+        <p class="lab-note">Estimate only. The price shown is an example until you enter your own. Assumes today’s domestic tariff and the same electricity use every month, with no finance cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec-tint">
   <div class="wrap split">
     <div>

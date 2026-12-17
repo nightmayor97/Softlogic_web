@@ -1,5 +1,6 @@
 import { site } from '../site.config.mjs';
 import { icon, btn, links, sectionHead, pageHero, checks, featureGrid, photoStrip, ctaBand } from '../ui.mjs';
+import { fleetLab } from '../labs.mjs';
 
 const body = `
 ${pageHero({
@@ -39,6 +40,8 @@ ${pageHero({
     </ul>
   </div>
 </section>
+
+${fleetLab(10)}
 
 <section class="sec">
   <div class="wrap">

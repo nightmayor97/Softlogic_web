@@ -13,6 +13,7 @@ ${pageHero({
 
 <section class="sec">
   <div class="wrap">
+    <p class="lb-hint">${icon('arrow', 16)} Tap any photo to step onto the roof. Use the arrow keys or swipe to walk between sites.</p>
     <dl class="stats stats-row">
       ${site.stats.slice(0, 2).map((s) => `<div><dt>${s.label}</dt><dd><span data-count="${s.value}">${s.value.toLocaleString('en-US')}</span><small>${s.suffix}</small></dd></div>`).join('')}
       <div><dt>Service coverage</dt><dd>Islandwide</dd></div>
