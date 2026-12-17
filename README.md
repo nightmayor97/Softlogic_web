@@ -42,7 +42,7 @@ links: {
 
 - `customerPortal` set: every "Customer portal" button opens it, and the portal page shows a "Sign in" button.
 - `customerPortal` empty: buttons go to the portal information page, which offers "Request portal access" on WhatsApp.
-- `solarCalculator` set: the calculator page adds "Open the full solar calculator" buttons. The built-in estimator stays as a quick first look.
+- `solarCalculator` set: every "Solar calculator" and "Calculate my savings" button opens it in a new tab. The built-in quick estimate stays at `calculator.html`, reached from the home page estimate card. Empty: buttons open the built-in page.
 
 Run `node build.mjs` after any change.
 

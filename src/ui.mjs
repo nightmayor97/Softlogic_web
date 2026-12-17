@@ -63,7 +63,9 @@ export const wa = (text = 'Hello Softlogic Energy, I would like to know more abo
 export const links = {
   portal: site.links.customerPortal || 'customer-portal.html',
   portalIsLive: Boolean(site.links.customerPortal),
-  calculator: 'calculator.html',
+  calculator: site.links.solarCalculator || 'calculator.html',
+  calculatorIsLive: Boolean(site.links.solarCalculator),
+  quickEstimate: 'calculator.html',
   fullCalculator: site.links.solarCalculator,
   visit: 'contact.html#enquiry',
 };

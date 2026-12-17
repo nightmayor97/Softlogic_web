@@ -25,6 +25,7 @@ const nav = [
 
 const tel = `tel:${site.contact.hotlineTel}`;
 const local = site.contact.hotline.replace('+94 ', '0');
+const calcAttrs = links.calculatorIsLive ? ' target="_blank" rel="noopener"' : '';
 const portalAttrs = links.portalIsLive ? ' target="_blank" rel="noopener"' : '';
 
 const header = (slug) => `
@@ -54,7 +55,7 @@ const header = (slug) => `
       </ul>
       <div class="nav-cta">
         <a class="btn btn-quiet" href="${links.portal}"${portalAttrs}>${icon('lock', 17)}<span>Customer portal</span></a>
-        <a class="btn btn-primary" href="${links.calculator}">${icon('calculator', 17)}<span>Solar calculator</span></a>
+        <a class="btn btn-primary" href="${links.calculator}"${calcAttrs}>${icon('calculator', 17)}<span>Solar calculator</span></a>
       </div>
     </nav>
     <button type="button" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">${icon('menu', 24)}${icon('close', 24)}</button>
@@ -88,7 +89,7 @@ const footer = () => `
       <li><a href="${site.links.group}" target="_blank" rel="noopener">Softlogic Holdings PLC</a></li>
     </ul></nav>
     <nav aria-label="Online tools"><h2>Online tools</h2><ul>
-      <li><a href="${links.calculator}">Solar calculator</a></li>
+      <li><a href="${links.calculator}"${calcAttrs}>Solar calculator</a></li>
       <li><a href="${links.portal}"${portalAttrs}>Customer portal</a></li>
       <li><a href="${site.links.wholesale}" target="_blank" rel="noopener">Wholesale portal</a></li>
       <li><a href="support.html#faq">Questions and answers</a></li>
@@ -103,7 +104,7 @@ const footer = () => `
 <div class="dock" role="group" aria-label="Quick contact">
   <a href="${tel}">${icon('phone', 20)}<span>Call</span></a>
   <a href="${wa()}" target="_blank" rel="noopener" class="dock-wa">${icon('whatsapp', 20)}<span>WhatsApp</span></a>
-  <a href="${links.calculator}" class="dock-main">${icon('calculator', 20)}<span>Calculate savings</span></a>
+  <a href="${links.calculator}"${calcAttrs} class="dock-main">${icon('calculator', 20)}<span>Calculate savings</span></a>
 </div>
 <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="Chat with Softlogic Energy on WhatsApp">${icon('whatsapp', 28)}</a>`;
 

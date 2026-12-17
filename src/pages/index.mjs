@@ -145,7 +145,7 @@ const body = `
           <span class="feature-ic">${icon('calculator', 24)}</span>
           <h3>Solar calculator</h3>
           <p>Enter your monthly bill and see the system size you need, what it should save each month and what that adds up to over 20 years.</p>
-          <div class="actions">${btn('Open the calculator', links.calculator, 'primary', 'arrow')}${links.fullCalculator ? `<a class="btn btn-outline" href="${links.fullCalculator}" target="_blank" rel="noopener"><span>Full calculator</span>${icon('arrowUpRight', 18)}</a>` : ''}</div>
+          <div class="actions">${btn('Open the calculator', links.calculator, 'primary', links.calculatorIsLive ? 'arrowUpRight' : 'arrow')}${links.calculatorIsLive ? btn('Quick estimate', links.quickEstimate, 'outline') : ''}</div>
         </div>
         <div class="mock mock-chart" aria-hidden="true">
           <p class="mock-label">Cumulative savings, 20 years</p>
