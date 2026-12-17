@@ -115,7 +115,7 @@ ${pageHero({
       ${sectionHead({ eyebrow: 'Our work', title: 'Homes we have fitted' })}
       ${btn('See all projects', 'projects.html', 'outline', 'arrow')}
     </div>
-    ${photoStrip([['coastal-home','Tile roof by the sea'],['green-roof-home','Sheet roof in town'],['village-home','Two roof faces on a family home']])}
+    ${photoStrip([['c-pinto-2','Mr. Eraj Pinto’s home'],['c-chandrakumari-2','Mrs. K.D.P. Chandrakumari’s home'],['c-wijesinghe-2','M.B.P. Wijesinghe’s home']])}
   </div>
 </section>
 

@@ -6,7 +6,7 @@ ${pageHero({
   image: 'raised-structure',
   eyebrow: 'Projects',
   title: 'More than 1,500 systems generating across Sri Lanka',
-  lead: 'Family homes, factories, offices and campuses. These are our own installations, and every one started with a site visit and a design made for that roof.',
+  lead: 'Family homes, factories, offices and campuses. These are our own installations, some shown with the customer’s name, and every one started with a site visit and a design made for that roof.',
   crumbs: [{ label: 'Projects' }],
   actions: btn('Start your project', 'contact.html#enquiry', 'sun', 'arrow'),
 })}
