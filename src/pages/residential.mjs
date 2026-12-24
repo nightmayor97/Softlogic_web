@@ -127,7 +127,9 @@ ${ctaBand({ title: 'See what solar would do to your bill', text: 'The calculator
 
 export default {
   slug: 'residential.html',
-  title: 'Home solar systems',
+  service: { name: 'Home solar system installation', description: 'Design, supply, installation and maintenance of on-grid and hybrid rooftop solar systems for homes in Sri Lanka.' },
+  title: 'Home Solar Systems in Sri Lanka',
+  crumb: 'Solar for homes',
   description: 'Rooftop solar for Sri Lankan homes from Softlogic Energy. On-grid and hybrid systems, 0% card instalments up to 60 months, 30-year Softlogic warranty and monitoring on your phone.',
   body,
 };

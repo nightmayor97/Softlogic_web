@@ -104,7 +104,8 @@ ${ctaBand()}
 
 export default {
   slug: 'about.html',
-  title: 'About Softlogic Energy',
+  title: 'About Softlogic Energy, the Softlogic Group solar company',
+  crumb: 'About',
   description: 'Softlogic Energy is the solar company of the Softlogic Group, designing, installing and maintaining solar systems for homes and businesses across Sri Lanka.',
   body,
 };

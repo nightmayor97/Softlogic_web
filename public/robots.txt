@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /system/app/calc.php
+Disallow: /system/
 
 Sitemap: https://softlogicenergy.lk/sitemap.xml

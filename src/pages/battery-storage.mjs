@@ -111,7 +111,9 @@ ${ctaBand({ title: 'Tell us what you want to keep running', text: 'We will size 
 
 export default {
   slug: 'battery-storage.html',
-  title: 'Battery storage and hybrid solar',
+  service: { name: 'Hybrid solar and battery storage installation', description: 'Hybrid inverters and battery storage that store daytime solar and keep essential circuits running through power cuts.' },
+  title: 'Hybrid Solar and Battery Storage in Sri Lanka',
+  crumb: 'Battery and hybrid',
   description: 'MAXMO hybrid inverters and batteries from Softlogic Energy store daytime solar for the evening and keep essential circuits running through power cuts.',
   body,
 };

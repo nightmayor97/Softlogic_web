@@ -105,7 +105,8 @@ ${ctaBand({ title: 'Find the plan that fits your budget', text: 'Tell us your mo
 
 export default {
   slug: 'financing.html',
-  title: 'Solar financing and instalment plans',
+  title: 'Solar Financing and Loans in Sri Lanka',
+  crumb: 'Financing',
   description: 'Pay for solar with 0% credit card instalments for up to 60 months or a bank loan. Softlogic Energy prepares the documents your bank needs. Try the instalment calculator.',
   body,
 };

@@ -83,7 +83,8 @@ ${ctaBand({ title: 'Need something the portal does not cover?', text: 'Our servi
 
 export default {
   slug: 'customer-portal.html',
-  title: 'Customer portal',
+  title: 'Customer portal sign-in',
+  crumb: 'Customer portal',
   description: 'The Softlogic Energy customer portal. Follow your solar installation, find your documents and warranty details, and request service.',
   body,
 };

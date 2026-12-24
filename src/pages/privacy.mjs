@@ -28,6 +28,7 @@ ${pageHero({
 
 export default {
   slug: 'privacy.html',
+  crumb: 'Privacy',
   title: 'Privacy notice',
   description: 'How the Softlogic Energy website handles the information you send through the enquiry form and the solar calculator.',
   body,

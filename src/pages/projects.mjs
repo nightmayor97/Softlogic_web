@@ -51,7 +51,8 @@ ${ctaBand({ title: 'Your roof could be the next one', text: 'Send us your locati
 
 export default {
   slug: 'projects.html',
-  title: 'Solar projects',
+  title: 'Solar Projects and Installations in Sri Lanka',
+  crumb: 'Projects',
   description: 'Residential, commercial and industrial solar projects delivered by Softlogic Energy across Sri Lanka. More than 1,500 systems installed.',
   body,
 };

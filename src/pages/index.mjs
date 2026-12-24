@@ -56,11 +56,12 @@ const body = `
     <span class="day-sun"></span>
     <span class="day-moon"></span>
     </div>
-    <img class="day-ground" src="assets/img/projects/hills-array.jpg" alt="">
+    <img class="day-ground" src="assets/img/projects/hills-array.jpg" alt="" fetchpriority="high">
   </div>
   <div class="wrap hero-in day-in">
     <div class="hero-copy">
       <p class="chip day-live"><i aria-hidden="true"></i><span data-day-clock>Live in Colombo</span></p>
+      <p class="hero-kicker">Solar power systems in Sri Lanka</p>
       <h1 data-day-title>The sun is up. Put it to <em>work</em>.</h1>
       <p class="lead">Softlogic Energy designs, installs and looks after solar systems for homes and businesses across Sri Lanka. One team from the first site visit to the thirtieth year.</p>
       <p class="day-now" aria-live="polite"><strong data-day-kw>0.0 kW</strong><span data-day-line>from a typical roof right now</span></p>
@@ -298,7 +299,7 @@ ${ctaBand()}
 
 export default {
   slug: 'index.html',
-  title: 'Softlogic Energy | Solar for homes and businesses in Sri Lanka',
+  title: 'Solar Power Systems in Sri Lanka | Softlogic Energy',
   description: 'Softlogic Energy designs, installs and services solar systems across Sri Lanka. 30-year Softlogic warranty, 0% card instalments up to 60 months, islandwide service. Calculate your savings.',
   schema: faqSchema(homeFaq),
   body,

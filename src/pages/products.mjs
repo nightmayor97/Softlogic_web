@@ -64,7 +64,8 @@ ${ctaBand()}
 
 export default {
   slug: 'products.html',
-  title: 'Solar panels, inverters and batteries',
+  title: 'Solar Panels, Inverters and Batteries in Sri Lanka',
+  crumb: 'Products',
   description: 'Tier-1 solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.',
   body,
 };

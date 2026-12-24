@@ -98,7 +98,9 @@ ${ctaBand({ title: 'Send us a recent bill and we will size your plant', text: 'A
 
 export default {
   slug: 'commercial.html',
-  title: 'Commercial and industrial solar',
+  service: { name: 'Commercial and industrial solar installation', description: 'Feasibility study, engineering, installation and maintenance of rooftop solar plants for factories, offices, hotels and warehouses in Sri Lanka.' },
+  title: 'Commercial and Industrial Solar in Sri Lanka',
+  crumb: 'Solar for business',
   description: 'Rooftop solar plants for factories, offices, hotels and warehouses in Sri Lanka. Feasibility study, engineering, installation and maintenance from Softlogic Energy, part of Softlogic Holdings PLC.',
   body,
 };

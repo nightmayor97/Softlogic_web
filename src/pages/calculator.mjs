@@ -94,7 +94,8 @@ ${ctaBand({ title: 'Prefer to talk it through?', text: 'Call or message us with 
 
 export default {
   slug: 'calculator.html',
-  title: 'Solar savings calculator',
+  title: 'Solar Calculator Sri Lanka',
+  crumb: 'Solar calculator',
   description: 'Enter your monthly electricity bill and see the solar system size you need and what you could save, using the current Sri Lankan domestic tariff. From Softlogic Energy.',
   body,
 };

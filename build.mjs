@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the static site into /public. No dependencies: `node build.mjs`.
-import { writeFileSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { site } from './src/site.config.mjs';
@@ -82,6 +82,7 @@ const footer = () => `
       <li><a href="financing.html">Financing</a></li>
     </ul></nav>
     <nav aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="net-metering.html">Net metering guide</a></li>
       <li><a href="about.html">About us</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="support.html">Service and warranty</a></li>
@@ -116,19 +117,55 @@ const orgSchema = {
   legalName: site.legalName,
   url: site.baseUrl,
   logo: `${site.baseUrl}/assets/img/logo.png`,
-  image: `${site.baseUrl}/assets/img/og.png`,
+  image: `${site.baseUrl}/assets/img/og.jpg`,
   telephone: site.contact.hotlineTel,
   email: site.contact.email,
   areaServed: { '@type': 'Country', name: 'Sri Lanka' },
   address: { '@type': 'PostalAddress', streetAddress: site.contact.address.slice(0, 2).join(', '), addressLocality: 'Colombo 03', addressCountry: 'LK' },
   parentOrganization: { '@type': 'Organization', name: 'Softlogic Holdings PLC', url: site.links.group },
-  sameAs: [site.links.facebook],
+  sameAs: [site.links.facebook, site.links.instagram],
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: site.contact.hotlineTel, email: site.contact.email, areaServed: 'LK', availableLanguage: ['en', 'si'] },
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${site.contact.whatsapp}`, url: `https://wa.me/${site.contact.whatsapp}`, areaServed: 'LK' },
+  ],
 };
+
+// Width and height on every local image stop the page jumping while photos load.
+const imgSize = (file) => {
+  const b = readFileSync(file);
+  if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let i = 2; i < b.length;) {
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+};
+const sizeCache = {};
+const withSizes = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
+  if (/\swidth=/.test(tag)) return tag;
+  const src = (tag.match(/\ssrc="(assets\/img\/[^"]+)"/) || [])[1];
+  if (!src) return tag;
+  const f = join(out, src);
+  if (!(src in sizeCache)) sizeCache[src] = existsSync(f) ? imgSize(f) : null;
+  const s = sizeCache[src];
+  return s ? tag.replace(/>$/, ` width="${s[0]}" height="${s[1]}">`) : tag;
+});
 
 const page = (p) => {
   const url = `${site.baseUrl}/${p.slug === 'index.html' ? '' : p.slug}`;
-  const title = p.slug === 'index.html' ? p.title : `${p.title} | ${site.name}`;
+  const title = p.title.includes(site.name) ? p.title : `${p.title} | ${site.name}`;
   const schemas = [orgSchema, ...(p.schema ? [p.schema] : [])];
+  if (p.slug === 'index.html') schemas.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, inLanguage: 'en-LK', publisher: { '@id': orgSchema['@id'] } });
+  else if (!p.noindex) schemas.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: p.crumb || p.title, item: url },
+  ] });
+  if (p.service) schemas.push({ '@context': 'https://schema.org', '@type': 'Service', name: p.service.name, description: p.service.description, serviceType: 'Solar energy system installation', url, provider: { '@id': orgSchema['@id'] }, areaServed: { '@type': 'Country', name: 'Sri Lanka' } });
+  return withSizes(pageHtml(p, url, title, schemas));
+};
+
+const pageHtml = (p, url, title, schemas) => {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,9 +180,15 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.baseUrl}/assets/img/og.png">
+<meta property="og:image" content="${site.baseUrl}/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Softlogic Energy: solar for homes and businesses in Sri Lanka">
 <meta property="og:locale" content="en_LK">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(p.description)}">
+<meta name="twitter:image" content="${site.baseUrl}/assets/img/og.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -188,7 +231,72 @@ writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${built.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.baseUrl}/${p.slug === 'index.html' ? '' : p.slug}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+// The staff system under /system/ is not for search results; the public calculator inside it is.
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nAllow: /system/app/calc.php\nDisallow: /system/\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+
+const c = site.contact;
+writeFileSync(join(out, 'llms.txt'), `# ${site.name}
+
+> ${site.legalName} is the solar energy company of the Softlogic Group (Softlogic Holdings PLC), Sri Lanka. It designs, supplies, installs and maintains rooftop solar systems for homes and businesses across Sri Lanka.
+
+## Facts
+
+- Legal name: ${site.legalName}
+- Office: ${c.address.join(', ')}
+- Hotline: ${c.hotline}
+- WhatsApp: ${c.whatsappDisplay}
+- Email: ${c.email}
+- Service area: Sri Lanka, islandwide
+- Systems: on-grid solar, hybrid solar with battery storage, commercial and industrial rooftop plants
+- Inverter brands: Sunways and MAXMO
+- Payment: outright, 0% credit card instalments up to 60 months on selected cards, or bank loan
+- Warranty: 30-year Softlogic warranty; panels, inverters and batteries carry their own terms, listed in each proposal
+
+## Pages
+
+${built.filter((p) => !p.noindex).map((p) => `- [${p.crumb || 'Home'}](${site.baseUrl}/${p.slug === 'index.html' ? '' : p.slug}): ${p.description}`).join('\n')}
+
+## Online tools
+
+- [Solar calculator](${site.links.solarCalculator}): system size and savings from a monthly electricity bill
+- [Customer portal](${site.links.customerPortal}): sign-in for existing customers
+`);
+
+// Apache / LiteSpeed rules. The /system/ folder and other subdomains are left alone.
+writeFileSync(join(out, '.htaccess'), `# Softlogic Energy website. Generated by build.mjs.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# One address for the site: https, without www. Staff system and other subdomains are not touched.
+RewriteCond %{HTTP_HOST} ^www\\.softlogicenergy\\.lk$ [NC]
+RewriteCond %{REQUEST_URI} !^/system/
+RewriteRule ^ https://softlogicenergy.lk%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^softlogicenergy\\.lk$ [NC]
+RewriteCond %{REQUEST_URI} !^/system/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://softlogicenergy.lk%{REQUEST_URI} [R=301,L]
+# /index.html is the same page as /
+RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]
+RewriteRule ^index\\.html$ https://softlogicenergy.lk/ [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+ExpiresByType text/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+`);
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
   name: site.name, short_name: 'SL Energy', start_url: '/', display: 'browser',
   background_color: '#ffffff', theme_color: '#0b1638',

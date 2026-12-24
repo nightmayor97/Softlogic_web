@@ -87,7 +87,8 @@ ${ctaBand({ title: 'Still need help?', text: 'Message or call us. A person from 
 
 export default {
   slug: 'support.html',
-  title: 'Service, warranty and support',
+  title: 'Solar Service, Warranty and Maintenance',
+  crumb: 'Support',
   description: 'How to get service for your Softlogic Energy solar system, what the 30-year Softlogic warranty covers, care tips and answers to common questions.',
   schema: faqSchema(allFaq),
   body,

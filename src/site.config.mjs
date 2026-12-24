@@ -16,6 +16,7 @@ export const site = {
     solarCalculator: 'https://softlogicenergy.lk/system/app/calc.php',           // e.g. 'https://calculator.softlogicenergy.lk'
     wholesale: 'https://wholesale.softlogicenergy.lk',
     facebook: 'https://www.facebook.com/softlogicenergy.lk',
+    instagram: 'https://www.instagram.com/softlogic.energy/',
     group: 'https://www.softlogic.lk/',
   },
 
