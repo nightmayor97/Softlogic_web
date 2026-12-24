@@ -90,7 +90,7 @@ ${homeLab()}
     ${sectionHead({ eyebrow: 'What you get', title: 'Everything is included, from design to service' })}
     ${featureGrid([
       { icon: 'compass', title: 'Design for your roof', text: 'Panel layout, shading check and generation forecast prepared by an engineer who has stood on your roof.' },
-      { icon: 'panel', title: 'Tier-1 panels', text: `${e.panelWatts} W class modules with high efficiency, so you need fewer panels for the same output.` },
+      { icon: 'panel', title: 'AE Solar and ELITE Solar panels', text: `${e.panelWatts} W class modules with high efficiency, so you need fewer panels for the same output.` },
       { icon: 'bolt', title: 'Inverter matched to the load', text: 'Sunways on-grid or MAXMO hybrid inverters, sized to your supply and the appliances you run.' },
       { icon: 'doc', title: 'Grid paperwork handled', text: 'We prepare your application to CEB or LECO and coordinate the inspection and meter change.' },
       { icon: 'app', title: 'Monitoring on your phone', text: 'See what you generate each hour and each month, and know at once if output drops.' },

@@ -248,6 +248,7 @@ writeFileSync(join(out, 'llms.txt'), `# ${site.name}
 - Email: ${c.email}
 - Service area: Sri Lanka, islandwide
 - Systems: on-grid solar, hybrid solar with battery storage, commercial and industrial rooftop plants
+- Panel brands: AE Solar and ELITE Solar
 - Inverter brands: Sunways and MAXMO
 - Payment: outright, 0% credit card instalments up to 60 months on selected cards, or bank loan
 - Warranty: 30-year Softlogic warranty; panels, inverters and batteries carry their own terms, listed in each proposal

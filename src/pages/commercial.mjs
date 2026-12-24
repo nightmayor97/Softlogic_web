@@ -47,7 +47,7 @@ ${pageHero({
     ${checks([
       'Design, supply, installation and commissioning under one contract',
       'Structural review of the roof before any panel goes up',
-      'Tier-1 panels and Sunways inverters with manufacturer warranties',
+      'AE Solar and ELITE Solar panels and Sunways inverters with manufacturer warranties',
       'Protection, earthing and metering to utility standards',
       'Work planned around your shifts, with site safety plans',
       'Remote monitoring with generation reports for your finance team',

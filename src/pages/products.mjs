@@ -4,7 +4,7 @@ import { rayLab } from '../labs.mjs';
 
 const e = site.estimator;
 const products = [
-  { id: 'panels', icon: 'panel', image: 'assets/img/projects/hills-array.jpg', alt: 'Rows of solar panels on a large roof, with forested hills behind', tag: 'Solar panels', title: 'Tier-1 solar modules', text: `High-efficiency ${e.panelWatts} W class panels from Tier-1 manufacturers. More power from each panel means fewer panels, less roof and less mounting for the same system size.`,
+  { id: 'panels', icon: 'panel', image: 'assets/img/projects/hills-array.jpg', alt: 'Rows of solar panels on a large roof, with forested hills behind', tag: 'Solar panels', title: 'AE Solar and ELITE Solar panels', text: `High-efficiency ${e.panelWatts} W class panels from Tier-1 manufacturers. More power from each panel means fewer panels, less roof and less mounting for the same system size.`,
     specs: [['Power class', `${e.panelWatts} W`], ['Module efficiency', 'About 22%'], ['Space per panel', `About ${e.sqftPerPanel} sq ft`], ['Built for', 'Heat, humidity and coastal air']] },
   { id: 'inverters', icon: 'bolt', image: 'assets/img/projects/home-inverter.jpg', alt: 'A Sunways inverter and isolators mounted on the outside wall of a home', tag: 'Inverters', title: 'Sunways and MAXMO inverters', text: 'The inverter turns the panels’ direct current into the power your home uses, and decides where each unit goes. Our inverter brands are Sunways and MAXMO: Sunways for on-grid systems and MAXMO for hybrid systems with a battery, each matched to your supply.',
     specs: [['Types', 'On-grid string, hybrid'], ['Supply', 'Single-phase and three-phase'], ['Monitoring', 'Built in, by phone app'], ['Brands', 'Sunways, MAXMO']] },
@@ -21,7 +21,7 @@ ${pageHero({
   image: 'inverter-bank',
   eyebrow: 'Products',
   title: 'Equipment chosen to last on a Sri Lankan roof',
-  lead: 'A solar system works outdoors every day for decades. We use Tier-1 panels, Sunways inverters and MAXMO hybrid systems, and we back the whole installation with a 30-year Softlogic warranty.',
+  lead: 'A solar system works outdoors every day for decades. We use AE Solar and ELITE Solar panels, Sunways inverters and MAXMO hybrid systems, and we back the whole installation with a 30-year Softlogic warranty.',
   crumbs: [{ label: 'Products' }],
   actions: btn('Ask for a quotation', wa('Hello Softlogic Energy, I would like a quotation for a solar system.'), 'sun', 'whatsapp') + btn('Wholesale for installers', '#wholesale', 'ghost-light'),
 })}
@@ -66,6 +66,6 @@ export default {
   slug: 'products.html',
   title: 'Solar Panels, Inverters and Batteries in Sri Lanka',
   crumb: 'Products',
-  description: 'Tier-1 solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.',
+  description: 'AE Solar and ELITE Solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.',
   body,
 };

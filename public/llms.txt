@@ -11,6 +11,7 @@
 - Email: info@softlogicenergy.lk
 - Service area: Sri Lanka, islandwide
 - Systems: on-grid solar, hybrid solar with battery storage, commercial and industrial rooftop plants
+- Panel brands: AE Solar and ELITE Solar
 - Inverter brands: Sunways and MAXMO
 - Payment: outright, 0% credit card instalments up to 60 months on selected cards, or bank loan
 - Warranty: 30-year Softlogic warranty; panels, inverters and batteries carry their own terms, listed in each proposal
@@ -27,7 +28,7 @@
 - [Home](https://softlogicenergy.lk/): Softlogic Energy designs, installs and services solar systems across Sri Lanka. 30-year Softlogic warranty, 0% card instalments up to 60 months, islandwide service. Calculate your savings.
 - [Net metering guide](https://softlogicenergy.lk/net-metering.html): How net metering, Net Accounting and Net Plus work for rooftop solar in Sri Lanka, how they differ, and how to choose the right scheme for your home or business.
 - [Privacy](https://softlogicenergy.lk/privacy.html): How the Softlogic Energy website handles the information you send through the enquiry form and the solar calculator.
-- [Products](https://softlogicenergy.lk/products.html): Tier-1 solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.
+- [Products](https://softlogicenergy.lk/products.html): AE Solar and ELITE Solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.
 - [Projects](https://softlogicenergy.lk/projects.html): Residential, commercial and industrial solar projects delivered by Softlogic Energy across Sri Lanka. More than 1,500 systems installed.
 - [Solar for homes](https://softlogicenergy.lk/residential.html): Rooftop solar for Sri Lankan homes from Softlogic Energy. On-grid and hybrid systems, 0% card instalments up to 60 months, 30-year Softlogic warranty and monitoring on your phone.
 - [Support](https://softlogicenergy.lk/support.html): How to get service for your Softlogic Energy solar system, what the 30-year Softlogic warranty covers, care tips and answers to common questions.

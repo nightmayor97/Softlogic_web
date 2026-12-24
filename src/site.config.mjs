@@ -37,7 +37,7 @@ export const site = {
     { value: 60, suffix: ' months', label: '0% card instalments, up to' },
   ],
 
-  clients: ['Ceytec Packing', 'Lanka Indian Oil', 'Softlogic Retail', 'ODEL PLC', 'Asiri Health'],
+  clients: ["People's Bank", 'Lanka IOC', 'Melwire Rolling', 'Ceytec Packing', 'Softlogic Retail', 'ODEL PLC', 'Asiri Health'],
 
   // Featured projects. Add `image: 'assets/img/projects/file.jpg'` to show a photo.
   // Videos from the company Facebook page, shown on the home page.

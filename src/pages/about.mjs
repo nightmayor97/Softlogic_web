@@ -48,7 +48,7 @@ ${fleetLab(10)}
     ${sectionHead({ eyebrow: 'How we work', title: 'Four commitments to every customer' })}
     ${featureGrid([
       { icon: 'compass', title: 'Honest sizing', text: 'We recommend the system your bill and roof justify, and we show you the assumptions behind every figure.' },
-      { icon: 'panel', title: 'Quality equipment', text: 'Tier-1 panels, Sunways and MAXMO inverters and MAXMO batteries, installed to one standard.' },
+      { icon: 'panel', title: 'Quality equipment', text: 'AE Solar and ELITE Solar panels, Sunways and MAXMO inverters and MAXMO batteries, installed to one standard.' },
       { icon: 'users', title: 'People who stay with you', text: 'One team from proposal to handover, and a service desk that knows your installation.' },
       { icon: 'leaf', title: 'A cleaner grid', text: 'Every unit generated on a roof is a unit that does not have to be generated from imported fuel.' },
     ], 4)}
