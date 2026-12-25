@@ -920,3 +920,15 @@ main{counter-reset:chapter}
 .scheme-table tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 .scheme-table tbody tr:last-child>*{border-bottom:0}
 .table-scroll+.note{margin-top:16px;color:var(--muted);max-width:760px}
+.guide-body{max-width:860px;display:grid;gap:16px}
+.guide-body h2{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-top:26px}
+.guide-body p{color:var(--muted);font-size:1.04rem}
+.guide-body .guide-intro{font-size:1.18rem;color:var(--ink)}
+.guide-body a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.guide-body .ticks{display:grid;gap:10px;color:var(--muted);padding-left:20px;list-style:disc}
+.guide-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.guide-list a{display:grid;gap:8px;height:100%;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:transform .2s,border-color .2s}
+.guide-list a:hover{transform:translateY(-3px);border-color:var(--sun)}
+.guide-list strong{font-size:1.14rem;color:var(--ink)}
+.guide-list span{color:var(--muted);font-size:.96rem}
+.guide-list a,.guide-list a span{text-decoration:none}

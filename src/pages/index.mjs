@@ -288,7 +288,7 @@ const body = `
     <div>
       ${sectionHead({ eyebrow: 'Questions', title: 'What people ask before they go solar' })}
       <p class="lead">Can’t find your question? Our team answers on WhatsApp.</p>
-      <div class="actions">${btn('All questions', 'support.html#faq', 'outline', 'arrow')}${btn('Ask on WhatsApp', wa('Hello Softlogic Energy, I have a question about solar.'), 'quiet', 'whatsapp')}</div>
+      <div class="actions">${btn('All questions', 'support.html#faq', 'outline', 'arrow')}${btn('Solar guides', 'guides.html', 'outline')}${btn('Ask on WhatsApp', wa('Hello Softlogic Energy, I have a question about solar.'), 'quiet', 'whatsapp')}</div>
     </div>
     ${faq(homeFaq)}
   </div>

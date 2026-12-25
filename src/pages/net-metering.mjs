@@ -1,5 +1,6 @@
 import { site } from '../site.config.mjs';
 import { btn, wa, links, sectionHead, pageHero, faq, faqSchema, ctaBand } from '../ui.mjs';
+import { related } from '../guide.mjs';
 
 const perKw = site.estimator.kwhPerKwPerMonth;
 
@@ -19,7 +20,7 @@ ${pageHero({
   eyebrow: 'Solar guide',
   title: 'Net metering, Net Accounting and Net Plus explained',
   lead: 'Sri Lanka has three ways to connect a rooftop solar system to the grid. This guide explains how each one works and how to choose.',
-  crumbs: [{ label: 'Net metering guide' }],
+  crumbs: [{ label: 'Solar guides', href: 'guides.html' }, { label: 'Net metering' }],
   actions: btn('Calculate my savings', links.calculator, 'sun', 'arrow') + btn('Ask a consultant', wa('Hello Softlogic Energy, which solar scheme suits my home?'), 'ghost-light', 'whatsapp'),
 })}
 
@@ -47,6 +48,7 @@ ${pageHero({
   </div>
 </section>
 
+${related('net-metering.html')}
 ${ctaBand()}
 `;
 

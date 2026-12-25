@@ -25,12 +25,17 @@
 - [Contact](https://softlogicenergy.lk/contact.html): Contact Softlogic Energy for a free solar site visit and quotation. WhatsApp +94 77 888 2452, call +94 11 222 2255, or email info@softlogicenergy.lk.
 - [Customer portal](https://softlogicenergy.lk/customer-portal.html): The Softlogic Energy customer portal. Follow your solar installation, find your documents and warranty details, and request service.
 - [Financing](https://softlogicenergy.lk/financing.html): Pay for solar with 0% credit card instalments for up to 60 months or a bank loan. Softlogic Energy prepares the documents your bank needs. Try the instalment calculator.
+- [Solar guides](https://softlogicenergy.lk/guides.html): Plain guides to going solar in Sri Lanka from Softlogic Energy: system cost and payback, on-grid or hybrid, roof suitability, installation steps and net metering.
 - [Home](https://softlogicenergy.lk/): Softlogic Energy designs, installs and services solar systems across Sri Lanka. 30-year Softlogic warranty, 0% card instalments up to 60 months, islandwide service. Calculate your savings.
+- [Installation steps](https://softlogicenergy.lk/installation-steps.html): The steps to install rooftop solar in Sri Lanka: enquiry, site visit, proposal, installation, CEB or LECO grid connection, and handover. Who does what at each stage.
 - [Net metering guide](https://softlogicenergy.lk/net-metering.html): How net metering, Net Accounting and Net Plus work for rooftop solar in Sri Lanka, how they differ, and how to choose the right scheme for your home or business.
+- [On-grid or hybrid](https://softlogicenergy.lk/on-grid-vs-hybrid.html): The difference between on-grid and hybrid solar systems in Sri Lanka: cost, backup during power cuts, batteries, and how to choose the right one for your home or business.
 - [Privacy](https://softlogicenergy.lk/privacy.html): How the Softlogic Energy website handles the information you send through the enquiry form and the solar calculator.
 - [Products](https://softlogicenergy.lk/products.html): AE Solar and ELITE Solar panels, Sunways and MAXMO inverters, battery storage, mounting and monitoring from Softlogic Energy. Wholesale supply for solar installers.
 - [Projects](https://softlogicenergy.lk/projects.html): Residential, commercial and industrial solar projects delivered by Softlogic Energy across Sri Lanka. More than 1,500 systems installed.
 - [Solar for homes](https://softlogicenergy.lk/residential.html): Rooftop solar for Sri Lankan homes from Softlogic Energy. On-grid and hybrid systems, 0% card instalments up to 60 months, 30-year Softlogic warranty and monitoring on your phone.
+- [Roof guide](https://softlogicenergy.lk/roof-guide.html): How to tell whether your roof suits solar panels in Sri Lanka: the space each system size needs, shade, roof direction, and tile, sheet and concrete roofs.
+- [Cost and payback](https://softlogicenergy.lk/solar-cost.html): What decides the cost of a solar system in Sri Lanka, how to estimate the size you need from your electricity bill, and how to work out the payback period.
 - [Support](https://softlogicenergy.lk/support.html): How to get service for your Softlogic Energy solar system, what the 30-year Softlogic warranty covers, care tips and answers to common questions.
 
 ## Online tools
