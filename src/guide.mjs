@@ -7,6 +7,10 @@ export const guides = [
   { slug: 'roof-guide.html', label: 'Is my roof right for solar?', blurb: 'Roof space, direction, shade and roof type: what matters and what does not.' },
   { slug: 'installation-steps.html', label: 'From enquiry to grid connection', blurb: 'Each step of getting solar installed and connected by CEB or LECO.' },
   { slug: 'net-metering.html', label: 'Net metering, Net Accounting and Net Plus', blurb: 'The three ways to connect rooftop solar to the grid, and how to choose.' },
+  { slug: 'battery-sizing.html', label: 'What size battery do I need?', blurb: 'How to work out a battery size from what you want running in a power cut.' },
+  { slug: 'solar-maintenance.html', label: 'Cleaning and maintenance', blurb: 'How often to clean the panels, how to do it safely, and when to call us.' },
+  { slug: 'solar-for-hotels.html', label: 'Solar for hotels and resorts', blurb: 'Where the panels go, what a battery adds, and planning the work around guests.' },
+  { slug: 'solar-for-factories.html', label: 'Solar for factories and warehouses', blurb: 'Roof checks, sizing to the day shift, connection and upkeep.' },
 ];
 
 export const table = (head, rows) => `

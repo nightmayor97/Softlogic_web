@@ -74,3 +74,15 @@ translated pages and is listed in `src/i18n/missing-si.json` and `missing-ta.jso
 the dictionaries and build again. To correct a translation, edit the value in the dictionary.
 
 Messages the site sends to WhatsApp or email stay in English, so the sales team always gets the same format.
+
+## Enquiry copy (`public/lead.php`)
+
+When a visitor presses send on the enquiry form, the site still opens WhatsApp or their email app, and it also posts the form to `lead.php`, which emails a copy to the sales inbox. Nothing is stored on the server. The address is set at the top of `lead.php` (`LEAD_TO`). The file needs PHP with `mail()` working on the host; if it fails, the form behaves as before.
+
+Protections: only accepts posts from the site's own pages, a hidden field traps bots, fields are length-limited, and one address can send five enquiries in ten minutes.
+
+To also create the lead in the CRM, add a `lead-config.php` beside it (see the comment at the top of `lead.php`). Note that new CRM leads trigger automatic WhatsApp/SMS messages to the customer.
+
+## Meta Pixel
+
+`metaPixel` in `src/site.config.mjs` holds the Pixel ID. Every page sends `PageView`; a sent enquiry sends `Lead`. Set it to `''` to remove the Pixel, and update `src/pages/privacy.mjs` to match.

@@ -1,0 +1,46 @@
+import { guidePage, table, h, p, ul } from '../guide.mjs';
+
+export default guidePage({
+  slug: 'battery-sizing.html',
+  image: 'inverter-bank',
+  title: 'What Size Solar Battery Do I Need?',
+  heroTitle: 'What size solar battery do you need?',
+  crumb: 'Battery sizing',
+  lead: 'The right battery is the one that runs what you need for as long as you need it. Both of those are numbers you can work out.',
+  description: 'How to size a solar battery for a home in Sri Lanka: add up the appliances you want to keep running, decide how many hours you need, and see how long common battery sizes last.',
+  ask: 'Hello Softlogic Energy, I would like help choosing a battery size.',
+  intro: 'Battery size is measured in kilowatt-hours (kWh): how much energy it stores. How long it lasts depends on how much power you draw from it. A small load runs for a long time; a large load empties the same battery quickly.',
+  blocks: [
+    h('The arithmetic'),
+    p('Add up the wattage of everything you want running in a power cut. Then:'),
+    p('<strong>Hours of backup = battery size in kWh × 0.9 × 1,000 ÷ load in watts</strong>'),
+    p('The 0.9 is there because a battery is not run completely flat; about nine-tenths of its capacity is used. This is the same figure our <a href="battery-storage.html#power-cut">power cut tool</a> uses.'),
+    h('How long common sizes last'),
+    table(['What is running', 'Load', '5 kWh battery', '10 kWh battery'], [
+      ['Lights, fans, router and phone charging', '300 W', 'About 15 hours', 'About 30 hours'],
+      ['The above, plus a fridge and a television', '600 W', 'About 7½ hours', 'About 15 hours'],
+      ['The above, plus one air conditioner', '1,500 W', 'About 3 hours', 'About 6 hours'],
+    ]),
+    p('These are worked examples from the formula, with typical appliance wattages. Your own appliances may draw more or less; the rating plate on each one gives its wattage.'),
+    h('Decide what goes on the backup circuits'),
+    ul([
+      'Essentials first: lights, fans, the router, phone charging, the fridge.',
+      'Add what matters to your household: a television, a computer, a water pump, medical equipment.',
+      'Leave heavy loads off unless you size for them: air conditioners, water heaters, ovens and irons.',
+    ]),
+    p('A hybrid system feeds a chosen set of circuits from the battery. Keeping heavy loads off those circuits is what lets a modest battery last the night.'),
+    h('The battery is also recharged'),
+    p('In daylight the panels run the house and recharge the battery at the same time, so a cut that starts in the morning rarely empties it. Size for the longest evening or night-time cut you want to ride through.'),
+    h('Size the inverter as well'),
+    p('The battery decides how long; the hybrid inverter decides how much at once. If the appliances you switch on together need more power than the inverter can deliver, it will not run them however large the battery is. We size the two together.'),
+    h('Adding capacity later'),
+    p('Battery capacity can usually be increased later. If you think you may want more, say so at the start, so the inverter and wiring are chosen with room to grow.'),
+  ],
+  questions: [
+    { q: 'What size battery do I need for my home?', a: 'Add up the wattage of what you want running in a power cut and decide how many hours you need. Battery size in kWh, times 0.9, times 1,000, divided by the load in watts, gives the hours of backup.' },
+    { q: 'How long will a 5 kWh battery last?', a: 'About 15 hours running lights, fans, a router and phone charging at around 300 watts. Adding a fridge and a television brings it to about seven and a half hours. With an air conditioner as well, about three hours.' },
+    { q: 'Can a battery run an air conditioner?', a: 'Yes, if the inverter is large enough, but an air conditioner uses a battery quickly. Most homes leave air conditioners off the backup circuits or size the battery for them deliberately.' },
+    { q: 'Does the battery recharge during a power cut?', a: 'In daylight, yes. The panels run the house and recharge the battery at the same time.' },
+    { q: 'Can I add more battery capacity later?', a: 'Usually, yes. Tell us at the start if you may want to, so the system is designed with room to add it.' },
+  ],
+});

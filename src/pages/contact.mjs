@@ -33,7 +33,7 @@ ${roofLab()}
     <form class="form" data-enquiry novalidate>
       <p class="eyebrow">Free site visit</p>
       <h2>Tell us about your property</h2>
-      <p class="form-lead">Fill in what you can. Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
+      <p class="form-lead">Fill in what you can. Your message opens in WhatsApp or your email app, ready to send. A copy also reaches our sales team by email, so we can call you back.</p>
       <div class="row">
         <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="f"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07X XXX XXXX" required></div>
@@ -49,6 +49,7 @@ ${roofLab()}
           <select id="f-system" name="system"><option>Not sure yet</option><option>On-grid solar</option><option>Hybrid solar with battery</option><option>Adding a battery to existing solar</option><option>Service for an existing system</option><option>Wholesale supply</option></select></div>
       </div>
       <div class="f"><label for="f-msg">Anything else we should know? <span class="opt">Optional</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <p class="form-error" role="alert" hidden>Please add your name, phone number and city so we can reach you.</p>
       <div class="actions">
         <button type="submit" class="btn btn-primary" data-send="whatsapp">${icon('whatsapp', 18)}<span>Send on WhatsApp</span></button>

@@ -4,6 +4,7 @@ var T = function (s, v) { var d = window.SLE && window.SLE.t, o = (d && d[s]) ||
 (function () {
   'use strict';
   var doc = document;
+  var ROOT = ((doc.currentScript && doc.currentScript.src) || '').replace(/assets\/js\/site\.js.*$/, '');
   var root = doc.documentElement;
   root.classList.add('js');
   var $ = function (s, el) { return (el || doc).querySelector(s); };
@@ -195,6 +196,13 @@ var T = function (s, v) { var d = window.SLE && window.SLE.t, o = (d && d[s]) ||
       if (v('bill')) lines.push('Monthly bill: Rs. ' + num(+v('bill')));
       if (v('message')) lines.push('Note: ' + v('message'));
       var text = lines.join('\n');
+      /* A copy goes to the sales inbox, so the enquiry is not lost if the visitor does not press send in WhatsApp or email. */
+      try {
+        var data = new FormData(form);
+        data.append('page', location.pathname); data.append('lang', doc.documentElement.lang || 'en');
+        fetch(ROOT + 'lead.php', { method: 'POST', body: data, keepalive: true }).catch(function () {});
+      } catch (err) {}
+      if (window.fbq) window.fbq('track', 'Lead');
       if (channel === 'email') {
         location.href = 'mailto:' + window.SLE.email + '?subject=' + encodeURIComponent('Solar enquiry from ' + v('name')) + '&body=' + encodeURIComponent(text);
       } else {

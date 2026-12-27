@@ -4,6 +4,8 @@
  */
 export const site = {
   name: 'Softlogic Energy',
+  // Meta (Facebook) Pixel for ad measurement. Set to '' to switch it off.
+  metaPixel: '4154135371385359',
   legalName: 'Softlogic Energy Solutions (Pvt) Ltd',
   tagline: 'Solar for homes and businesses across Sri Lanka',
   baseUrl: 'https://softlogicenergy.lk',
