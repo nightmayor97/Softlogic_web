@@ -1,4 +1,6 @@
 /* Softlogic Energy: site behaviour. No dependencies. */
+/* T(text) returns the text in the page's language; the build fills window.SLE.t. */
+var T = function (s, v) { var d = window.SLE && window.SLE.t, o = (d && d[s]) || s; return v ? o.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : o; };
 (function () {
   'use strict';
   var doc = document;
@@ -11,8 +13,8 @@
   var calc = window.SLECalc;
 
   var num = function (n) { return Math.round(n).toLocaleString('en-US'); };
-  var rs = function (n, step) { step = step || 100; return 'Rs. ' + num(Math.round(n / step) * step); };
-  var rsBig = function (n) { return n >= 1e6 ? 'Rs. ' + (n / 1e6).toFixed(1) + ' million' : rs(n, 1000); };
+  var rs = function (n, step) { step = step || 100; return T('Rs.') + ' ' + num(Math.round(n / step) * step); };
+  var rsBig = function (n) { return n >= 1e6 ? T('Rs.') + ' ' + T('{n} million', { n: (n / 1e6).toFixed(1) }) : rs(n, 1000); };
   var set = function (scope, key, text) { $$('[data-out="' + key + '"]', scope).forEach(function (el) { el.textContent = text; }); };
 
   /* Year in footer */
@@ -25,7 +27,7 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? T('Close menu') : T('Open menu'));
     });
   }
   $$('.has-menu').forEach(function (item) {
@@ -66,7 +68,7 @@
       set(form, 'bill', rs(b, 1000));
       set(form, 'bill2', rs(b, 1000));
       set(form, 'size', r.kw.toFixed(1) + ' kW');
-      set(form, 'panels', r.panels + ' panels');
+      set(form, 'panels', T('{n} panels', { n: r.panels }));
       set(form, 'save', rs(r.saving));
       set(form, 'after', rs(r.after));
       if (!full) return;
@@ -76,10 +78,10 @@
         var gen = r.generation * Math.pow(0.992, y);
         twenty += Math.max(0, b - calc.billFromUnits(Math.max(0, r.units - gen), cfg)) * 12;
       }
-      set(form, 'units', num(r.units) + ' units');
+      set(form, 'units', T('{n} units', { n: num(r.units) }));
       set(form, 'cover', cover.value + '%');
-      set(form, 'gen', num(r.generation) + ' units a month');
-      set(form, 'roof', num(r.roof) + ' sq ft');
+      set(form, 'gen', T('{n} units a month', { n: num(r.generation) }));
+      set(form, 'roof', T('{n} sq ft', { n: num(r.roof) }));
       set(form, 'year', rs(r.yearly, 1000));
       set(form, 'twenty', rsBig(twenty));
       var bar = $('[data-bar="after"]', form);
@@ -122,18 +124,18 @@
   var modes = {
     day: {
       links: { solar: 'fwd', home: 'fwd', batt: 'fwd', grid: 'fwd' }, on: ['solar', 'home', 'batt', 'grid'], off: [],
-      title: 'Your roof runs the house and fills the battery',
-      text: 'Panels power everything that is switched on. Spare energy charges the battery, and anything left over goes to the grid and is credited to your account.'
+      title: T('Your roof runs the house and fills the battery'),
+      text: T('Panels power everything that is switched on. Spare energy charges the battery, and anything left over goes to the grid and is credited to your account.')
     },
     night: {
       links: { solar: 'off', home: 'fwd', batt: 'rev', grid: 'rev' }, on: ['home', 'batt'], off: ['solar'],
-      title: 'The battery takes over after sunset',
-      text: 'The solar you stored at midday now runs the evening: lights, fans, the TV and the fridge. The grid only tops up if the battery runs low.'
+      title: T('The battery takes over after sunset'),
+      text: T('The solar you stored at midday now runs the evening: lights, fans, the TV and the fridge. The grid only tops up if the battery runs low.')
     },
     cut: {
       links: { solar: 'off', home: 'fwd', batt: 'rev', grid: 'off' }, on: ['home', 'batt'], off: ['grid', 'solar'],
-      title: 'The grid is down. Your home is not.',
-      text: 'The inverter disconnects from the grid in a moment and feeds your essential circuits from the battery. In daylight the panels keep charging it.'
+      title: T('The grid is down. Your home is not.'),
+      text: T('The inverter disconnects from the grid in a moment and feeds your essential circuits from the battery. In daylight the panels keep charging it.')
     }
   };
   $$('[data-flow]').forEach(function (flow) {
@@ -246,7 +248,7 @@
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(box.dataset.video) + '&show_text=false&autoplay=true&mute=0';
-      f.title = 'Softlogic Energy film';
+      f.title = T('Softlogic Energy film');
       f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
       f.allowFullscreen = true;
       box.replaceChildren(f);
@@ -265,7 +267,7 @@
     [7.6, '#2f6fd6', '#a9cff7', 0.95], [12, '#1b5fd0', '#8fc4ff', 1.05], [16.2, '#2a6ad2', '#a8cdf5', 0.98],
     [17.7, '#3a4690', '#f59a3c', 0.72], [18.5, '#1b1d4d', '#b5486a', 0.45], [19.4, '#070c26', '#111c4d', 0.32], [24, '#040818', '#0b1640', 0.3]
   ];
-  var PHASE = { dawn: 'sunrise', day: 'sun is up', dusk: 'last light', night: 'sun is down' };
+  var PHASE = { dawn: T('sunrise'), day: T('sun is up'), dusk: T('last light'), night: T('sun is down') };
   function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function mix(a, b, k) { a = hex(a); b = hex(b); return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(',') + ')'; }
   function colomboNow() {
@@ -277,7 +279,7 @@
     } catch (e) { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   }
   function label(min) {
-    var h = Math.floor(min / 60), m = min % 60, ap = h < 12 ? 'am' : 'pm', h12 = h % 12 || 12;
+    var h = Math.floor(min / 60), m = min % 60, ap = h < 12 ? T('am') : T('pm'), h12 = h % 12 || 12;
     return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
   }
   /* sets the sky variables on one element; returns what the sun is doing */
@@ -315,7 +317,7 @@
     var m = colomboNow();
     skies.forEach(function (el) {
       var r = sky(el, m), c = el.querySelector('[data-sky-clock]');
-      if (c) c.textContent = 'Colombo ' + label(m) + ' · ' + PHASE[r.phase];
+      if (c) c.textContent = T('Colombo {time} · {phase}', { time: label(m), phase: PHASE[r.phase] });
     });
   }
   if (skies.length) { paintSkies(); setInterval(paintSkies, 30000); }
@@ -328,10 +330,10 @@
   var chip = el.querySelector('.day-live'), sizeEl = el.querySelector('[data-out="size"]');
   var live = true;
   var TITLES = {
-    dawn: 'Sunrise. Your roof clocks <em>in</em>.',
-    day: 'The sun is up. Put it to <em>work</em>.',
-    dusk: 'Last light. Save it for <em>tonight</em>.',
-    night: 'Sun down. Lights still <em>on</em>.'
+    dawn: T('Sunrise. Your roof clocks <em>in</em>.'),
+    day: T('The sun is up. Put it to <em>work</em>.'),
+    dusk: T('Last light. Save it for <em>tonight</em>.'),
+    night: T('Sun down. Lights still <em>on</em>.')
   };
   function paint(min) {
     var r = sky(el, min), up = r.up, phase = r.phase;
@@ -339,10 +341,10 @@
     var kw = up ? size * 0.8 * Math.pow(r.f, 1.2) : 0;
     kwEl.textContent = kw.toFixed(1) + ' kW';
     line.textContent = up
-      ? 'from a ' + size + ' kW roof ' + (live ? 'right now' : 'at ' + label(min)) + ', on a clear day'
-      : 'from the panels ' + (live ? 'right now' : 'at ' + label(min)) + '. A battery carries the home until sunrise.';
+      ? T('from a {size} kW roof {when}, on a clear day', { size: size, when: live ? T('right now') : T('at {time}', { time: label(min) }) })
+      : T('from the panels {when}. A battery carries the home until sunrise.', { when: live ? T('right now') : T('at {time}', { time: label(min) }) });
     if (el.getAttribute('data-phase') !== phase) { el.setAttribute('data-phase', phase); title.innerHTML = TITLES[phase]; }
-    clock.textContent = (live ? 'Live in Colombo · ' : 'Colombo at ') + label(min);
+    clock.textContent = T(live ? 'Live in Colombo · {time}' : 'Colombo at {time}', { time: label(min) });
     chip.classList.toggle('is-held', !live);
     reset.hidden = live;
   }

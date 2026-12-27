@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { site } from './src/site.config.mjs';
 import { icon, esc, wa, links } from './src/ui.mjs';
+import { translate } from './src/i18n.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'public');
@@ -34,6 +35,7 @@ const header = (slug) => `
   <div class="wrap topbar-in">
     <p><a href="${site.links.group}" target="_blank" rel="noopener">A Softlogic Group company</a></p>
     <ul>
+      <!--LANG-->
       <li><a href="${tel}">${icon('phone', 14)}Hotline ${local}</a></li>
       <li class="hide-s"><a href="${site.links.wholesale}" target="_blank" rel="noopener">Wholesale for installers</a></li>
       <li class="hide-s"><a href="${site.links.facebook}" target="_blank" rel="noopener" aria-label="Softlogic Energy on Facebook">${icon('facebook', 14)}Facebook</a></li>
@@ -174,7 +176,7 @@ const pageHtml = (p, url, title, schemas) => {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.description)}">
-${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<!--HREFLANG-->`}
 <meta name="theme-color" content="#0b1638">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
@@ -217,19 +219,69 @@ ${footer()}
 const calcSrc = readFileSync(join(root, 'src', 'calc.mjs'), 'utf8').replace(/^export /gm, '');
 writeFileSync(join(out, 'assets', 'js', 'calc.js'), `// Generated from src/calc.mjs by build.mjs. Edit the source, not this file.\nwindow.SLECalc = (function () {\n${calcSrc}\nreturn { billFromUnits, unitsFromBill, estimate, instalment };\n})();\n`);
 
+// Languages. English is built from the page sources; the others are the same pages run through a dictionary.
+const langs = [
+  { code: 'en', name: 'English', label: 'EN', locale: 'en_LK' },
+  { code: 'si', name: 'Sinhala', label: 'සිංහල', locale: 'si_LK' },
+  { code: 'ta', name: 'Tamil', label: 'தமிழ்', locale: 'ta_LK' },
+];
+const dicts = {}, missing = {};
+for (const l of langs.slice(1)) {
+  const f = join(root, 'src', 'i18n', `${l.code}.json`);
+  dicts[l.code] = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+  missing[l.code] = new Set();
+}
+// Text the scripts write to the page: every T('...') in the two scripts.
+const jsStrings = new Set();
+for (const f of ['site.js', 'labs.js']) {
+  const src = readFileSync(join(out, 'assets', 'js', f), 'utf8');
+  for (const m of src.matchAll(/\bT\((?:[a-z0-9=!\s?]*)'((?:[^'\\]|\\.)*)'(?:\s*:\s*'((?:[^'\\]|\\.)*)')?/g)) { jsStrings.add(m[1]); if (m[2]) jsStrings.add(m[2]); }
+}
+const pageUrl = (code, slug) => `${site.baseUrl}/${code === 'en' ? '' : code + '/'}${slug === 'index.html' ? '' : slug}`;
+const localise = (html, l) => {
+  let t = translate(html, dicts[l.code], l.code, missing[l.code]);
+  const js = {};
+  for (const k of jsStrings) { const v = dicts[l.code][k]; if (v === undefined) missing[l.code].add(k); else if (v !== '=') js[k] = v; }
+  return t
+    .replace('<html lang="en">', `<html lang="${l.code}">`)
+    .replace('content="en_LK"', `content="${l.locale}"`)
+    .replace('"inLanguage":"en-LK"', `"inLanguage":"${l.code}-LK"`)
+    .replace(/https:\/\/softlogicenergy\.lk\/((?:[a-z0-9-]+\.html)?)"/g, `https://softlogicenergy.lk/${l.code}/$1"`)
+    .replace(/(=")(assets\/|site\.webmanifest)/g, '$1../$2')
+    .replace(/window\.SLE=(\{.*?\});<\/script>/, (m, j) => `window.SLE=${JSON.stringify({ ...JSON.parse(j), lang: l.code, t: js })};</script>`);
+};
+// Language switch and the links that tell search engines the three versions belong together.
+const finish = (html, p, code) => {
+  const up = code === 'en' ? '' : '../';
+  const sw = `<li class="lang" translate="no">${langs.map((l) => `<a href="${up}${l.code === 'en' ? '' : l.code + '/'}${p.slug}" lang="${l.code}" hreflang="${l.code}"${l.code === code ? ' aria-current="true"' : ''}>${l.label}</a>`).join('')}</li>`;
+  const alt = [...langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code, p.slug)}">`), `<link rel="alternate" hreflang="x-default" href="${pageUrl('en', p.slug)}">`].join('\n');
+  return html.replace('<!--LANG-->', p.slug === '404.html' ? '' : sw).replace('<!--HREFLANG-->', alt);
+};
+
 const dir = join(root, 'src', 'pages');
 const built = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.mjs')).sort()) {
   const mod = await import(pathToFileURL(join(dir, f)).href);
   const p = mod.default;
-  writeFileSync(join(out, p.slug), page(p));
+  const html = page(p);
+  writeFileSync(join(out, p.slug), finish(html, p, 'en'));
   built.push(p);
+  if (p.slug === '404.html') continue;
+  for (const l of langs.slice(1)) {
+    mkdirSync(join(out, l.code), { recursive: true });
+    writeFileSync(join(out, l.code, p.slug), finish(localise(html, l), p, l.code));
+  }
+}
+for (const l of langs.slice(1)) {
+  const list = [...missing[l.code]];
+  writeFileSync(join(root, 'src', 'i18n', `missing-${l.code}.json`), JSON.stringify(list, null, 1) + '\n');
+  if (list.length) console.log(`${l.name}: ${list.length} strings not translated yet (src/i18n/missing-${l.code}.json)`);
 }
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${built.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.baseUrl}/${p.slug === 'index.html' ? '' : p.slug}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${langs.flatMap((l) => built.filter((p) => !p.noindex).map((p) => `  <url><loc>${pageUrl(l.code, p.slug)}</loc><lastmod>${today}</lastmod></url>`)).join('\n')}
 </urlset>
 `);
 // The staff system under /system/ is not for search results; the public calculator inside it is.

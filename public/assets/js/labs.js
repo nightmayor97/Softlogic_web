@@ -1,8 +1,10 @@
 /* Interactive labs: one hands-on tool per page. Markup comes from src/labs.mjs. */
+/* T(text) returns the text in the page's language; the build fills window.SLE.t. */
+var T = function (s, v) { var d = window.SLE && window.SLE.t, o = (d && d[s]) || s; return v ? o.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : o; };
 (function () {
   function $(el, s) { return el.querySelector(s); }
   function $$(el, s) { return [].slice.call(el.querySelectorAll(s)); }
-  function rs(n) { return 'Rs. ' + (Math.round(n / 100) * 100).toLocaleString('en-LK'); }
+  function rs(n) { return T('Rs.') + ' ' + (Math.round(n / 100) * 100).toLocaleString('en-LK'); }
   function wa(text) { return 'https://wa.me/' + (window.SLE ? window.SLE.whatsapp : '') + '?text=' + encodeURIComponent(text); }
   function toggles(root, radio, cb) {
     $$(root, '.lab-tog').forEach(function (b) {
@@ -31,16 +33,16 @@
     }
     function run() {
       var names = [], units = ac * 120;
-      on(home).forEach(function (b) { units += +b.getAttribute('data-kwh'); names.push(b.firstChild.textContent); });
+      on(home).forEach(function (b) { units += +b.getAttribute('data-kwh'); names.push(b.getAttribute('data-en') || b.firstChild.textContent); });
       if (ac) names.push(ac + ' air conditioner' + (ac > 1 ? 's' : ''));
       var bill = units ? window.SLECalc.billFromUnits(units, cfg) : 0;
       var perPanel = cfg.panelWatts / 1000 * cfg.kwhPerKwPerMonth;
       var panels = units ? Math.max(2, Math.ceil(units / perPanel)) : 0;
       var kw = panels * cfg.panelWatts / 1000;
       $(home, '[data-ac-n]').textContent = ac;
-      $(home, '[data-o="units"]').textContent = units + ' units';
+      $(home, '[data-o="units"]').textContent = T('{n} units', { n: units });
       $(home, '[data-o="bill"]').textContent = rs(bill);
-      $(home, '[data-o="sys"]').textContent = kw.toFixed(1) + ' kW · ' + panels + ' panels';
+      $(home, '[data-o="sys"]').textContent = kw.toFixed(1) + ' kW · ' + T('{n} panels', { n: panels });
       home.classList.toggle('is-lit', units > 0);
       draw(panels);
       $(home, '[data-o="wa"]').href = wa('Hello Softlogic Energy, I used the home builder on your website.\nMy home runs: ' + names.join(', ') + '.\nEstimated use: ' + units + ' units a month.\nSuggested system: ' + kw.toFixed(1) + ' kW (' + panels + ' panels).\nPlease contact me about a site visit.');
@@ -60,12 +62,12 @@
       var shown = Math.min(hrs, 48);
       $(cut, '[data-o="size"]').textContent = kwh + ' kWh';
       $(cut, '[data-o="load"]').textContent = w.toLocaleString('en-LK') + ' W';
-      $(cut, '[data-o="hours"]').textContent = !w ? 'Nothing running' : hrs > 48 ? 'More than 2 days' : shown.toFixed(1) + ' hours';
+      $(cut, '[data-o="hours"]').textContent = !w ? T('Nothing running') : hrs > 48 ? T('More than 2 days') : T('{n} hours', { n: shown.toFixed(1) });
       $(cut, '[data-o="hrs"]').textContent = !w ? '–' : hrs > 48 ? '48 h+' : shown.toFixed(1) + ' h';
       var end = 18 + shown, day = Math.floor(end / 24), h = Math.floor(end % 24), m = Math.round((end % 1) * 60);
       if (m === 60) { m = 0; h = (h + 1) % 24; }
-      var t = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm');
-      $(cut, '[data-o="until"]').textContent = !w ? '–' : hrs > 48 ? 'Past two days' : t + (day === 1 ? ' next day' : day === 2 ? ', two days on' : '');
+      var t = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? T('am') : T('pm'));
+      $(cut, '[data-o="until"]').textContent = !w ? '–' : hrs > 48 ? T('Past two days') : day === 1 ? T('{time} next day', { time: t }) : day === 2 ? T('{time}, two days on', { time: t }) : t;
       $(cut, '[data-bar]').style.width = Math.min(100, shown / 12 * 100) + '%';
       $(cut, '[data-fill]').style.height = Math.min(100, kwh / 20 * 100) + '%';
       cut.classList.toggle('is-night', hrs >= 12);
@@ -130,12 +132,12 @@
       $$(ray, '[data-ray-panel]').forEach(function (p, k) { p.hidden = k !== cur; });
       ray.style.setProperty('--ray', cur / (n - 1));
     }
-    function stop() { clearInterval(timer); timer = null; play.querySelector('span').textContent = 'Play the journey'; }
+    function stop() { clearInterval(timer); timer = null; play.querySelector('span').textContent = T('Play the journey'); }
     stopsEl.forEach(function (b, k) { b.addEventListener('click', function () { stop(); go(k); }); });
     $(ray, '[data-ray-next]').addEventListener('click', function () { stop(); go(cur + 1); });
     play.addEventListener('click', function () {
       if (timer) return stop();
-      go(0); play.querySelector('span').textContent = 'Pause';
+      go(0); play.querySelector('span').textContent = T('Pause');
       timer = setInterval(function () { if (cur === n - 1) return stop(); go(cur + 1); }, 2600);
     });
     go(0);
@@ -154,11 +156,11 @@
       var months = save > 0 && pr > 0 ? Math.ceil(pr / save) : 0;
       cells.forEach(function (c, k) { c.className = !months ? '' : k < months ? 'p' : 'f'; });
       $(pay, '[data-o="bill"]').textContent = rs(b);
-      $(pay, '[data-o="save"]').textContent = rs(save) + ' a month';
+      $(pay, '[data-o="save"]').textContent = T('{amount} a month', { amount: rs(save) });
       var y = Math.floor(months / 12), m = months % 12;
-      $(pay, '[data-o="back"]').textContent = !months ? 'Enter a price' : (y ? y + (y === 1 ? ' year ' : ' years ') : '') + (m ? m + (m === 1 ? ' month' : ' months') : '');
+      $(pay, '[data-o="back"]').textContent = !months ? T('Enter a price') : ((y ? T(y === 1 ? '{n} year' : '{n} years', { n: y }) + ' ' : '') + (m ? T(m === 1 ? '{n} month' : '{n} months', { n: m }) : '')).trim();
       var ahead = save * 120 - pr;
-      $(pay, '[data-o="ahead"]').textContent = !months ? '–' : ahead >= 0 ? rs(ahead) : 'Not yet paid back';
+      $(pay, '[data-o="ahead"]').textContent = !months ? '–' : ahead >= 0 ? rs(ahead) : T('Not yet paid back');
     }
     bill.addEventListener('input', run); price.addEventListener('input', run); run();
   })();
@@ -182,10 +184,10 @@
       var h = hourNow(), kw = out(h), now = Date.now();
       since += kw * (now - last) / 3600000; last = now;
       var today = sofar(h);
-      $(fleet, '[data-o="state"]').textContent = kw > 0 ? 'Generating now' : h < RISE ? 'Waiting for sunrise' : 'Resting until sunrise';
+      $(fleet, '[data-o="state"]').textContent = kw > 0 ? T('Generating now') : h < RISE ? T('Waiting for sunrise') : T('Resting until sunrise');
       $(fleet, '[data-o="now"]').textContent = n(kw) + ' kW';
-      $(fleet, '[data-o="since"]').textContent = (since < 100 ? since.toFixed(1) : n(since)) + ' units';
-      $(fleet, '[data-o="today"]').textContent = n(today) + ' units';
+      $(fleet, '[data-o="since"]').textContent = T('{n} units', { n: since < 100 ? since.toFixed(1) : n(since) });
+      $(fleet, '[data-o="today"]').textContent = T('{n} units', { n: n(today) });
       $(fleet, '[data-o="homes"]').textContent = n(today / 150);
       fleet.classList.toggle('is-up', kw > 0);
     }
@@ -195,25 +197,30 @@
   /* 8. Contact: describe the roof */
   var roof = document.querySelector('[data-lab="roof"]');
   if (roof) (function () {
-    var pick = {};
+    var pick = {}, show = {};
     $$(roof, '[data-group]').forEach(function (g) {
       $$(g, '.lab-tog').forEach(function (b) {
         b.addEventListener('click', function () {
           $$(g, '.lab-tog').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-          pick[g.getAttribute('data-group')] = b.getAttribute('data-dir') || b.textContent.trim();
+          pick[g.getAttribute('data-group')] = b.getAttribute('data-dir') || b.getAttribute('data-en') || b.textContent.trim();
+          show[g.getAttribute('data-group')] = b.getAttribute('aria-label') || b.textContent.trim();
           if (b.style.getPropertyValue('--a')) $(roof, '[data-needle]').style.setProperty('--a', b.style.getPropertyValue('--a'));
           run();
         });
       });
     });
     function run() {
-      var parts = [];
+      var parts = [], seen = [];
+      if (show.type) seen.push(T('Roof') + ': ' + show.type);
+      if (show.face) seen.push(T('Faces') + ': ' + show.face);
+      if (show.shade) seen.push(T('Shade') + ': ' + show.shade);
+      if (show.floors) seen.push(T('Floors') + ': ' + show.floors);
       if (pick.type) parts.push('Roof: ' + pick.type);
       if (pick.face) parts.push('Faces: ' + pick.face);
       if (pick.shade) parts.push('Shade: ' + pick.shade);
       if (pick.floors) parts.push('Floors: ' + pick.floors);
       roof.classList.toggle('has-face', !!pick.face);
-      $(roof, '[data-o="sum"]').textContent = parts.length ? parts.join(' · ') : 'Tap the answers and your roof description builds here.';
+      $(roof, '[data-o="sum"]').textContent = seen.length ? seen.join(' · ') : T('Tap the answers and your roof description builds here.');
       $(roof, '[data-o="wa"]').href = wa('Hello Softlogic Energy, I would like a free site visit.\n' + (parts.length ? parts.join('\n') + '\n' : '') + 'Name:\nCity or town:\nMonthly electricity bill:');
     }
     run();
@@ -223,8 +230,8 @@
   var cards = $$(document, '.proj-grid .proj');
   if (cards.length && document.querySelector('.lb-hint')) (function () {
     var box = document.createElement('div');
-    box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Project photo viewer');
-    box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-a lb-p" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption><b></b><span></span><small></small></figcaption></figure><button type="button" class="lb-a lb-n" aria-label="Next photo">›</button>';
+    box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('Project photo viewer'));
+    box.innerHTML = '<button type="button" class="lb-x" aria-label="' + T('Close') + '">×</button><button type="button" class="lb-a lb-p" aria-label="' + T('Previous photo') + '">‹</button><figure><img alt=""><figcaption><b></b><span></span><small></small></figcaption></figure><button type="button" class="lb-a lb-n" aria-label="' + T('Next photo') + '">›</button>';
     document.body.appendChild(box);
     var img = $(box, 'img'), list = [], cur = 0, opener = null;
     function show(i) {
@@ -233,7 +240,7 @@
       img.src = $(c, 'img').src; img.alt = $(c, 'img').alt;
       $(box, 'b').textContent = $(c, 'h2,h3').textContent;
       $(box, 'span').textContent = $(c, '.proj-body p:last-child').textContent;
-      $(box, 'small').textContent = (cur + 1) + ' of ' + list.length;
+      $(box, 'small').textContent = T('{a} of {b}', { a: cur + 1, b: list.length });
     }
     function open(c) {
       list = cards.filter(function (x) { return !x.hidden; });
@@ -243,7 +250,7 @@
     function close() { box.hidden = true; document.documentElement.style.overflow = ''; if (opener) $(opener, '.proj-media').focus(); }
     cards.forEach(function (c) {
       var m = $(c, '.proj-media');
-      m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Open photo: ' + $(c, 'h2,h3').textContent);
+      m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-label', T('Open photo: {name}', { name: $(c, 'h2,h3').textContent }));
       m.addEventListener('click', function () { open(c); });
       m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
     });

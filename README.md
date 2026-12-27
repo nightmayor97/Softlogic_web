@@ -57,3 +57,20 @@ Projects show drawn roof illustrations until photos are added. Put a photo in `p
 ## Enquiry form
 
 The contact form has no server. It opens WhatsApp or the visitor's email app with the message filled in, and stores nothing.
+
+## Sinhala and Tamil
+
+The English pages are the source. `node build.mjs` also writes a Sinhala copy of every page to `public/si/`
+and a Tamil copy to `public/ta/`, by running each built page through a dictionary:
+
+- `src/i18n/si.json` and `src/i18n/ta.json` map each piece of English text to its translation.
+- Inside an entry, `<1>…</1>` and `<2/>` stand for the links, bold text and icons of the original, and
+  `{n}` or `{time}` for values filled in by the scripts. Keep them; move them where the grammar needs them.
+- An entry of `"="` means the text stays as it is (brand names, units).
+- Text written by the scripts (`T('…')` in `public/assets/js/site.js` and `labs.js`) uses the same files.
+
+After changing English text, run the build. Anything without a translation stays in English on the
+translated pages and is listed in `src/i18n/missing-si.json` and `missing-ta.json`; add those entries to
+the dictionaries and build again. To correct a translation, edit the value in the dictionary.
+
+Messages the site sends to WhatsApp or email stay in English, so the sales team always gets the same format.
