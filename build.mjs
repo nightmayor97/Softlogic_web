@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 #!/usr/bin/env node
 // Builds the static site into /public. No dependencies: `node build.mjs`.
 import { writeFileSync, readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
@@ -252,7 +253,12 @@ const localise = (html, l) => {
     .replace(/window\.SLE=(\{.*?\});<\/script>/, (m, j) => `window.SLE=${JSON.stringify({ ...JSON.parse(j), lang: l.code, t: js })};</script>`);
 };
 // Language switch and the links that tell search engines the three versions belong together.
+// Each stylesheet and script address carries a short fingerprint of its contents,
+// so browsers fetch a new version at once instead of using a cached copy.
+const stamps = {};
+const stamp = (file) => (stamps[file] ??= createHash('md5').update(readFileSync(join(out, file))).digest('hex').slice(0, 8));
 const finish = (html, p, code) => {
+  html = html.replace(/(assets\/(?:css\/site\.css|js\/(?:calc|site|labs)\.js))"/g, (m, f) => `${f}?v=${stamp(f)}"`);
   const up = code === 'en' ? '' : '../';
   const sw = `<li class="lang" translate="no">${langs.map((l) => `<a href="${up}${l.code === 'en' ? '' : l.code + '/'}${p.slug}" lang="${l.code}" hreflang="${l.code}"${l.code === code ? ' aria-current="true"' : ''}>${l.label}</a>`).join('')}</li>`;
   const alt = [...langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.code, p.slug)}">`), `<link rel="alternate" hreflang="x-default" href="${pageUrl('en', p.slug)}">`].join('\n');
