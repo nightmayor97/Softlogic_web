@@ -81,7 +81,7 @@ When a visitor presses send on the enquiry form, the site still opens WhatsApp o
 
 Protections: only accepts posts from the site's own pages, a hidden field traps bots, fields are length-limited, and one address can send five enquiries in ten minutes.
 
-To also create the lead in the CRM, add a `lead-config.php` beside it (see the comment at the top of `lead.php`). Note that new CRM leads trigger automatic WhatsApp/SMS messages to the customer.
+To also create the lead in the CRM, follow the steps in `public/lead-config.sample.php` (a Vtiger webform for Leads) and rename it to `lead-config.php`. Every new CRM lead sends the customer an automatic WhatsApp/SMS. `lead-config.php` is not in the repository, so a new upload does not overwrite it.
 
 ## Meta Pixel
 

@@ -3,9 +3,8 @@
 // The form still opens WhatsApp or email for the visitor; this copy means an enquiry is not
 // lost if they do not press send there. Nothing is stored on the server.
 //
-// Optional: to also create the lead in the CRM, create lead-config.php beside this file:
-//   <?php return ['webform_url' => 'https://.../modules/Webforms/capture.php', 'publicid' => '...'];
-// (a Vtiger webform; its field names must be name, phone, city, type, system, bill, message).
+// Optional: lead-config.php beside this file also creates the lead in the CRM.
+// See lead-config.sample.php for the steps.
 
 const LEAD_TO = 'info@softlogicenergy.lk';
 const LEAD_FROM = 'website@softlogicenergy.lk';
@@ -72,17 +71,35 @@ $subject = '=?UTF-8?B?' . base64_encode('Website enquiry: ' . $lead['name'] . ',
 $headers = ['From: Softlogic Energy website <' . LEAD_FROM . '>', 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit'];
 $mailed = @mail(LEAD_TO, $subject, implode("\r\n", $lines), implode("\r\n", $headers));
 
+// Optional: create the lead in the CRM through a Vtiger webform (see lead-config.sample.php).
 $crm = null;
 $cfgFile = __DIR__ . '/lead-config.php';
 if (is_file($cfgFile) && function_exists('curl_init')) {
   $cfg = include $cfgFile;
-  if (is_array($cfg) && !empty($cfg['webform_url']) && !empty($cfg['publicid'])) {
+  if (is_array($cfg) && !empty($cfg['webform_url']) && !empty($cfg['publicid']) && strpos($cfg['publicid'], 'PASTE') === false) {
+    $langs = ['en' => 'English', 'si' => 'Sinhala', 'ta' => 'Tamil'];
+    $note = array_filter([
+      'Website enquiry',
+      $lead['type'] !== '' ? 'Property: ' . $lead['type'] : '',
+      $lead['system'] !== '' ? 'Interested in: ' . $lead['system'] : '',
+      $lead['bill'] !== '' ? 'Monthly bill: Rs. ' . number_format((int) $lead['bill']) : '',
+      $lead['message'] !== '' ? 'Note: ' . $lead['message'] : '',
+      'Sent from: ' . ($lead['page'] ?: 'unknown page'),
+    ]);
     $ch = curl_init($cfg['webform_url']);
-    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8,
-      CURLOPT_POSTFIELDS => http_build_query(['publicid' => $cfg['publicid'], 'name' => $lead['name'], 'lastname' => $lead['name'], 'phone' => $lead['phone'], 'mobile' => $lead['phone'], 'city' => $lead['city'], 'type' => $lead['type'], 'system' => $lead['system'], 'bill' => $lead['bill'], 'message' => $lead['message'], 'description' => $lead['message']])]);
-    curl_exec($ch);
-    $crm = curl_getinfo($ch, CURLINFO_HTTP_CODE) < 400 && !curl_errno($ch);
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_FOLLOWLOCATION => false,
+      CURLOPT_POSTFIELDS => http_build_query([
+        'publicid' => $cfg['publicid'], 'name' => $cfg['name'] ?? '',
+        'lastname' => $lead['name'], 'mobile' => $lead['phone'], 'city' => $lead['city'],
+        'description' => implode("\n", $note), 'leadsource' => 'Web Site',
+        'cf_sl_lang' => $langs[$lead['lang']] ?? 'English',
+      ])]);
+    $out = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    // Vtiger answers with JSON, or with a redirect when the webform has a return URL.
+    $crm = !curl_errno($ch) && $code < 400 && !(is_string($out) && strpos($out, '"success":false') !== false);
     curl_close($ch);
+    if (!$crm) error_log('lead.php: the CRM webform did not accept an enquiry (HTTP ' . $code . ')');
   }
 }
 
