@@ -15,6 +15,28 @@ header('X-Robots-Tag: noindex');
 
 function done(int $code, array $body): void { http_response_code($code); echo json_encode($body); exit; }
 
+// lead.php?check=1 reports whether the pieces are in place. It creates nothing and shows no enquiry details.
+$statusFile = sys_get_temp_dir() . '/sle-lead-status-' . substr(hash('sha256', __DIR__), 0, 16);
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['check'])) {
+  $cfg = is_file(__DIR__ . '/lead-config.php') ? @include __DIR__ . '/lead-config.php' : null;
+  $ready = is_array($cfg) && !empty($cfg['webform_url']) && !empty($cfg['publicid']) && strpos($cfg['publicid'], 'PASTE') === false;
+  $reach = null; $http = null;
+  if ($ready && function_exists('curl_init')) {
+    $ch = curl_init($cfg['webform_url']);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_NOBODY => false]);
+    curl_exec($ch);
+    $http = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $reach = curl_errno($ch) ? curl_error($ch) : true;
+    curl_close($ch);
+  }
+  done(200, [
+    'mail_function' => function_exists('mail'), 'curl' => function_exists('curl_init'),
+    'config_file' => is_file(__DIR__ . '/lead-config.php'), 'config_filled_in' => $ready,
+    'crm_reachable' => $reach, 'crm_http' => $http,
+    'last_enquiry' => json_decode((string) @file_get_contents($statusFile), true),
+  ]);
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(405, ['ok' => false, 'error' => 'method']);
 
 // Only accept the form when it is sent from this website.
@@ -97,10 +119,13 @@ if (is_file($cfgFile) && function_exists('curl_init')) {
     $out = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     // Vtiger answers with JSON, or with a redirect when the webform has a return URL.
+    $crmNote = curl_errno($ch) ? curl_error($ch) : mb_substr(trim(strip_tags((string) $out)), 0, 160);
     $crm = !curl_errno($ch) && $code < 400 && !(is_string($out) && strpos($out, '"success":false') !== false);
     curl_close($ch);
     if (!$crm) error_log('lead.php: the CRM webform did not accept an enquiry (HTTP ' . $code . ')');
   }
 }
+
+@file_put_contents($statusFile, json_encode(['time_utc' => gmdate('Y-m-d H:i'), 'email_accepted' => (bool) $mailed, 'crm_accepted' => $crm, 'crm_http' => $code ?? null, 'crm_reply' => $crmNote ?? null]), LOCK_EX);
 
 done($mailed || $crm ? 200 : 502, ['ok' => (bool) ($mailed || $crm)]);
