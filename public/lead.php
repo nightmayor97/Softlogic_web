@@ -73,6 +73,12 @@ if (count($hits) >= 5) done(429, ['ok' => false, 'error' => 'rate']);
 $hits[] = $now;
 @file_put_contents($gate, implode("\n", $hits), LOCK_EX);
 
+// The same person pressing send again within ten minutes (a double click, or both buttons)
+// is one enquiry: no second email, CRM lead or customer message.
+$seen = sys_get_temp_dir() . '/sle-lead-seen-' . hash('sha256', __DIR__ . '|' . mb_strtolower($lead['name']) . '|' . preg_replace('/\D/', '', $lead['phone']));
+if (is_file($seen) && filemtime($seen) > $now - 600) done(200, ['ok' => true]);
+@touch($seen);
+
 $lines = [
   'New enquiry from the website',
   '',
