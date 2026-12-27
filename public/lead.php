@@ -126,6 +126,6 @@ if (is_file($cfgFile) && function_exists('curl_init')) {
   }
 }
 
-@file_put_contents($statusFile, json_encode(['time_utc' => gmdate('Y-m-d H:i'), 'email_accepted' => (bool) $mailed, 'crm_accepted' => $crm, 'crm_http' => $code ?? null, 'crm_reply' => $crmNote ?? null]), LOCK_EX);
+@file_put_contents($statusFile, json_encode(['time_utc' => gmdate('Y-m-d H:i'), 'email_accepted' => (bool) $mailed, 'crm_accepted' => $crm, 'crm_http' => $code ?? null, 'crm_reply' => $crm === false ? ($crmNote ?? null) : null]), LOCK_EX);
 
 done($mailed || $crm ? 200 : 502, ['ok' => (bool) ($mailed || $crm)]);
