@@ -86,6 +86,7 @@ const footer = () => `
     </ul></nav>
     <nav aria-label="Company"><h2>Company</h2><ul>
       <li><a href="guides.html">Solar guides</a></li>
+      <li><a href="projects.html#areas">Areas we serve</a></li>
       <li><a href="about.html">About us</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="support.html">Service and warranty</a></li>
@@ -162,8 +163,8 @@ const page = (p) => {
   if (p.slug === 'index.html') schemas.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, inLanguage: 'en-LK', publisher: { '@id': orgSchema['@id'] } });
   else if (!p.noindex) schemas.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` },
-    ...(p.schema && p.slug !== 'support.html' ? [{ '@type': 'ListItem', position: 2, name: 'Solar guides', item: `${site.baseUrl}/guides.html` }] : []),
-    { '@type': 'ListItem', position: p.schema && p.slug !== 'support.html' ? 3 : 2, name: p.crumb || p.title, item: url },
+    ...(p.parent ? [{ '@type': 'ListItem', position: 2, name: p.parent.name, item: `${site.baseUrl}/${p.parent.slug}` }] : p.schema && p.slug !== 'support.html' ? [{ '@type': 'ListItem', position: 2, name: 'Solar guides', item: `${site.baseUrl}/guides.html` }] : []),
+    { '@type': 'ListItem', position: p.parent || (p.schema && p.slug !== 'support.html') ? 3 : 2, name: p.crumb || p.title, item: url },
   ] });
   if (p.service) schemas.push({ '@context': 'https://schema.org', '@type': 'Service', name: p.service.name, description: p.service.description, serviceType: 'Solar energy system installation', url, provider: { '@id': orgSchema['@id'] }, areaServed: { '@type': 'Country', name: 'Sri Lanka' } });
   return withSizes(pageHtml(p, url, title, schemas));

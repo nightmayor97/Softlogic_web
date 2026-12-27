@@ -54,6 +54,12 @@ The estimator uses the domestic tariff in `estimator.tariff` (effective 11 May 2
 
 Projects show drawn roof illustrations until photos are added. Put a photo in `public/assets/img/` and add `image: 'assets/img/your-photo.jpg'` to the project in `src/site.config.mjs`.
 
+## Area pages
+
+`src/area.mjs` holds the eight area pages (`solar-colombo.html` and so on) and the "Where we have installed" section on the projects page. Each area is one entry in the `areas` array: its name, photo, opening lines, town list and local notes. Towns outside those areas go in `elsewhere`.
+
+The town lists come from the company's installation records. Only town names are used: never add customer names, addresses or phone numbers. To add an area, add an entry to `areas` and a two-line file in `src/pages/` like `solar-kandy.mjs`, then translate the new strings as described under Sinhala and Tamil.
+
 ## Enquiry form
 
 The contact form has no server. It opens WhatsApp or the visitor's email app with the message filled in, and stores nothing.

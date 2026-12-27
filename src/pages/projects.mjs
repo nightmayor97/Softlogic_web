@@ -1,4 +1,5 @@
 import { site } from '../site.config.mjs';
+import { coverage } from '../area.mjs';
 import { icon, btn, wa, sectionHead, pageHero, featureGrid, projCard, ctaBand } from '../ui.mjs';
 
 const body = `
@@ -45,6 +46,7 @@ ${pageHero({
     ])}
   </div>
 </section>
+${coverage()}
 
 ${ctaBand({ title: 'Your roof could be the next one', text: 'Send us your location and a recent bill. We will arrange a free site visit.' })}
 `;

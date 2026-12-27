@@ -985,3 +985,17 @@ html:is([lang="si"],[lang="ta"]) main .btn span{min-width:0}
 .lab-stats,.lab-stats>*{min-width:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .guide-list{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}.guide-list li,.guide-list a{min-width:0}.guide-list strong,.guide-list span{overflow-wrap:anywhere}
+
+/* Area pages and the coverage section */
+.towns{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.towns li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:600;color:var(--ink)}
+.towns-links li{padding:0}
+.towns-links a{display:block;padding:8px 16px;text-decoration:none;color:var(--ink)}
+.towns-links li:hover{border-color:var(--sun)}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
+.area-card{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.area-card h3{font-size:1.2rem;margin:0}
+.area-card h3 a{text-decoration:none;color:var(--ink)}
+.area-card .towns{margin:14px 0 12px}
+.area-card .towns li{background:transparent;font-weight:500;font-size:.84rem;padding:4px 10px}
+.area-card p{margin:0;font-weight:600}
