@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 // Builds the static site into /public. No dependencies: `node build.mjs`.
 import { writeFileSync, readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
